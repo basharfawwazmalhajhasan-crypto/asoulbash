@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" id="mainHtml">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -40,19 +40,24 @@
     
     .top-bar {
       background: var(--header); border: 1px solid var(--border); border-radius: 8px;
-      padding: 9px 12px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
-    .brand { color: var(--gold); font-weight: 800; font-size: 13px; letter-spacing: 0.3px; }
+    .brand { color: var(--gold); font-weight: 800; font-size: 12.5px; letter-spacing: 0.3px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .lang-btn {
+      background: rgba(255, 215, 0, 0.15); color: var(--gold); border: 1px solid var(--gold);
+      padding: 2px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
     .live-badge { background: rgba(0, 255, 0, 0.12); color: var(--lime); border: 1px solid var(--lime); padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 800; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
-    .pill { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: var(--white); }
-    .full-pill { background: #121824; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 800; margin-bottom: 7px; }
+    .pill { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: var(--white); direction: ltr; text-align: left; }
+    .full-pill { background: #121824; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 800; margin-bottom: 7px; direction: ltr; text-align: left; }
 
     .sess-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
     .sess-box { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 6px 5px; text-align: center; }
     .sess-ti { font-size: 9.5px; color: var(--gold); font-weight: 800; margin-bottom: 2px; }
-    .sess-val { font-size: 9.5px; color: var(--aqua); font-weight: 700; }
+    .sess-val { font-size: 9.5px; color: var(--aqua); font-weight: 700; direction: ltr; }
 
     .tf-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 7px; }
     .tf-btn {
@@ -67,32 +72,35 @@
     .data-row { display: flex; justify-content: space-between; padding: 4.5px 0; font-size: 11.5px; border-bottom: 1px solid rgba(45, 58, 78, 0.45); }
     .data-row:last-child { border-bottom: none; }
     .lbl { color: var(--silver); font-weight: 700; }
-    .val { font-weight: 800; }
+    .val { font-weight: 800; direction: ltr; }
 
     .liq-box { background: #0d131c; border: 1px solid var(--border); border-radius: 7px; padding: 8px; margin-bottom: 7px; }
     .liq-row { display: flex; justify-content: space-between; padding: 3.5px 4px; font-size: 11.5px; font-weight: 800; }
+    .liq-row span:last-child { direction: ltr; }
     .poc-highlight { background: #231e0f; border: 1px solid var(--gold); border-radius: 5px; padding: 5px 6px; margin: 4px 0; color: var(--gold); }
 
     .verdict-box { background: #161c28; border: 1px solid var(--gold); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
-    .verdict-title { color: var(--gold); font-size: 11.5px; font-weight: 800; margin-bottom: 3px; }
-    .verdict-sub { color: var(--silver); font-size: 10.5px; font-weight: 700; }
+    .verdict-title { color: var(--gold); font-size: 11.5px; font-weight: 800; margin-bottom: 3px; direction: ltr; text-align: left; }
+    .verdict-sub { color: var(--silver); font-size: 10.5px; font-weight: 700; direction: ltr; text-align: left; }
 
     .zone-buy { background: #0e2018; border: 1px solid var(--lime); border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; }
     .zone-sell { background: #221014; border: 1px solid var(--tomato); border-radius: 8px; padding: 9px 10px; }
-    .z-hdr-buy { color: var(--lime); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; }
-    .z-hdr-sell { color: var(--tomato); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; }
-    .z-line { font-size: 11.5px; font-weight: 800; margin-bottom: 3px; color: var(--white); }
-    .z-why-buy { font-size: 10.5px; color: var(--palegreen); font-weight: 600; }
-    .z-why-sell { font-size: 10.5px; color: var(--salmon); font-weight: 600; }
+    .z-hdr-buy { color: var(--lime); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .z-hdr-sell { color: var(--tomato); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .z-line { font-size: 11.5px; font-weight: 800; margin-bottom: 3px; color: var(--white); direction: ltr; text-align: left; }
+    .z-why-buy { font-size: 10.5px; color: var(--palegreen); font-weight: 600; direction: ltr; text-align: left; }
+    .z-why-sell { font-size: 10.5px; color: var(--salmon); font-weight: 600; direction: ltr; text-align: left; }
 
     .c-lime { color: var(--lime); } .c-tomato { color: var(--tomato); } .c-gold { color: var(--gold); } .c-aqua { color: var(--aqua); } .c-sky { color: var(--deepsky); } .c-white { color: var(--white); } .c-palegreen { color: var(--palegreen); }
   </style>
 </head>
 <body>
-
   <div class="top-bar">
     <div class="brand" id="symTitle">ASOULI V26 | XAUUSD</div>
-    <div class="live-badge" id="updTime">CONNECTING...</div>
+    <div class="top-actions">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">عربي</button>
+      <div class="live-badge" id="updTime">CONNECTING...</div>
+    </div>
   </div>
 
   <div class="grid-2">
@@ -126,24 +134,24 @@
     </div>
 
     <div class="liq-box">
-      <div class="liq-row c-tomato"><span>SELL HVN 3</span><span id="tfShvn3">---</span></div>
-      <div class="liq-row c-tomato"><span>SELL HVN 2</span><span id="tfShvn2">---</span></div>
-      <div class="liq-row c-tomato"><span>SELL HVN 1</span><span id="tfShvn1">---</span></div>
-      <div class="liq-row poc-highlight"><span>MAIN HL (POC)</span><span id="tfPoc">---</span></div>
-      <div class="liq-row c-lime"><span>BUY HVN 1</span><span id="tfBhvn1">---</span></div>
-      <div class="liq-row c-lime"><span>BUY HVN 2</span><span id="tfBhvn2">---</span></div>
-      <div class="liq-row c-lime"><span>BUY HVN 3</span><span id="tfBhvn3">---</span></div>
-      <div class="liq-row c-aqua" style="border-top:1px solid #1f2a40; margin-top:4px; padding-top:5px;"><span>LVN FAST VOID</span><span id="tfLvn">---</span></div>
-      <div class="liq-row" id="fvgRow"><span>FVG ZONE</span><span id="tfFvg">---</span></div>
+      <div class="liq-row c-tomato"><span data-i18n="shvn3">SELL HVN 3</span><span id="tfShvn3">---</span></div>
+      <div class="liq-row c-tomato"><span data-i18n="shvn2">SELL HVN 2</span><span id="tfShvn2">---</span></div>
+      <div class="liq-row c-tomato"><span data-i18n="shvn1">SELL HVN 1</span><span id="tfShvn1">---</span></div>
+      <div class="liq-row poc-highlight"><span data-i18n="poc">MAIN HL (POC)</span><span id="tfPoc">---</span></div>
+      <div class="liq-row c-lime"><span data-i18n="bhvn1">BUY HVN 1</span><span id="tfBhvn1">---</span></div>
+      <div class="liq-row c-lime"><span data-i18n="bhvn2">BUY HVN 2</span><span id="tfBhvn2">---</span></div>
+      <div class="liq-row c-lime"><span data-i18n="bhvn3">BUY HVN 3</span><span id="tfBhvn3">---</span></div>
+      <div class="liq-row c-aqua" style="border-top:1px solid #1f2a40; margin-top:4px; padding-top:5px;"><span data-i18n="lvn">LVN FAST VOID</span><span id="tfLvn">---</span></div>
+      <div class="liq-row" id="fvgRow"><span data-i18n="fvg">FVG ZONE</span><span id="tfFvg">---</span></div>
     </div>
 
-    <div class="data-row"><span class="lbl">PW FLIP</span><span class="val c-aqua" id="tfFlip">---</span></div>
-    <div class="data-row"><span class="lbl">PW SUP 1 / SUP 2</span><span class="val c-lime" id="tfSup">---</span></div>
-    <div class="data-row"><span class="lbl">PW RES 1 / RES 2</span><span class="val c-tomato" id="tfRes">---</span></div>
-    <div class="data-row"><span class="lbl">VP VAH / VAL</span><span class="val c-sky" id="tfVa">---</span></div>
-    <div class="data-row"><span class="lbl">BUY/SELL % & VOL X</span><span class="val" id="tfFlow">---</span></div>
-    <div class="data-row"><span class="lbl">FIB (HI / 0.618 / LO)</span><span class="val c-gold" id="tfFib">---</span></div>
-    <div class="data-row"><span class="lbl">OBV GOLD & A+ EXACT</span><span class="val c-gold" id="tfObvA">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="flip">PW FLIP</span><span class="val c-aqua" id="tfFlip">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="sup">PW SUP 1 / SUP 2</span><span class="val c-lime" id="tfSup">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="res">PW RES 1 / RES 2</span><span class="val c-tomato" id="tfRes">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="va">VP VAH / VAL</span><span class="val c-sky" id="tfVa">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="flow">BUY/SELL % & VOL X</span><span class="val" id="tfFlow">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="fib">FIB (HI / 0.618 / LO)</span><span class="val c-gold" id="tfFib">---</span></div>
+    <div class="data-row"><span class="lbl" data-i18n="obv">OBV GOLD & A+ EXACT</span><span class="val c-gold" id="tfObvA">---</span></div>
   </div>
 
   <div class="verdict-box" id="verdictBox">
@@ -170,6 +178,50 @@
     const DB_URL = "https://" + h1 + h2 + "/terminal.json";
     let currentTF = "M5";
     let latestData = null;
+    let curLang = localStorage.getItem("asouli_lang") || "en";
+
+    const i18n = {
+      en: {
+        btn: "عربي",
+        shvn3: "SELL HVN 3", shvn2: "SELL HVN 2", shvn1: "SELL HVN 1",
+        poc: "MAIN HL (POC)",
+        bhvn1: "BUY HVN 1", bhvn2: "BUY HVN 2", bhvn3: "BUY HVN 3",
+        lvn: "LVN FAST VOID", fvg: "FVG ZONE",
+        flip: "PW FLIP", sup: "PW SUP 1 / SUP 2", res: "PW RES 1 / RES 2",
+        va: "VP VAH / VAL", flow: "BUY/SELL % & VOL X",
+        fib: "FIB (HI / 0.618 / LO)", obv: "OBV GOLD & A+ EXACT",
+        liqWord: "LIQUIDITY"
+      },
+      ar: {
+        btn: "EN",
+        shvn3: "جدار سيولة بيع 3", shvn2: "جدار سيولة بيع 2", shvn1: "جدار سيولة بيع 1",
+        poc: "نقطة التحكم الرئيسية (POC)",
+        bhvn1: "جدار سيولة شراء 1", bhvn2: "جدار سيولة شراء 2", bhvn3: "جدار سيولة شراء 3",
+        lvn: "فراغ السيولة السريع (LVN)", fvg: "منطقة الفجوة (FVG)",
+        flip: "نقطة الانعكاس (PW FLIP)", sup: "الدعوم (SUP 1 / SUP 2)", res: "المقاومات (RES 1 / RES 2)",
+        va: "حدود القيمة (VAH / VAL)", flow: "نسبة الشراء/البيع والسيولة",
+        fib: "فيبوناتشي (قمة / 0.618 / قاع)", obv: "مؤشر OBV ونقطة A+",
+        liqWord: "السيولة والمستويات"
+      }
+    };
+
+    function applyLang() {
+      const htmlEl = document.getElementById("mainHtml");
+      htmlEl.setAttribute("dir", curLang === "ar" ? "rtl" : "ltr");
+      htmlEl.setAttribute("lang", curLang);
+      document.getElementById("langBtn").innerText = i18n[curLang].btn;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[curLang][key]) el.innerText = i18n[curLang][key];
+      });
+      renderTF();
+    }
+
+    function toggleLang() {
+      curLang = curLang === "en" ? "ar" : "en";
+      localStorage.setItem("asouli_lang", curLang);
+      applyLang();
+    }
 
     function cleanLbl(txt) {
       if (!txt) return "---";
@@ -198,7 +250,7 @@
     function renderTF() {
       if (!latestData || !latestData.timeframes || !latestData.timeframes[currentTF]) return;
       const d = latestData.timeframes[currentTF];
-      document.getElementById("tfCardTitle").innerText = (d.timer || currentTF) + " | LIQUIDITY";
+      document.getElementById("tfCardTitle").innerText = (d.timer || currentTF) + " | " + i18n[curLang].liqWord;
       
       const dltEl = document.getElementById("tfCardDlt");
       dltEl.innerText = d.card_dlt || "DLT: ---";
@@ -292,6 +344,7 @@
       }
     }
 
+    applyLang();
     fetchLiveData();
     setInterval(fetchLiveData, 2500);
   </script>
