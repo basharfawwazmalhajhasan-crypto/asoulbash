@@ -51,13 +51,13 @@
     .live-badge { background: rgba(0, 255, 0, 0.12); color: var(--lime); border: 1px solid var(--lime); padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 800; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
-    .pill { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: var(--white); direction: ltr; text-align: left; }
-    .full-pill { background: #121824; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 800; margin-bottom: 7px; direction: ltr; text-align: left; }
+    .pill { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: var(--white); }
+    .full-pill { background: #121824; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 800; margin-bottom: 7px; }
 
     .sess-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
     .sess-box { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 6px 5px; text-align: center; }
     .sess-ti { font-size: 9.5px; color: var(--gold); font-weight: 800; margin-bottom: 2px; }
-    .sess-val { font-size: 9.5px; color: var(--aqua); font-weight: 700; direction: ltr; }
+    .sess-val { font-size: 9.5px; color: var(--aqua); font-weight: 700; }
 
     .tf-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 7px; }
     .tf-btn {
@@ -80,16 +80,16 @@
     .poc-highlight { background: #231e0f; border: 1px solid var(--gold); border-radius: 5px; padding: 5px 6px; margin: 4px 0; color: var(--gold); }
 
     .verdict-box { background: #161c28; border: 1px solid var(--gold); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
-    .verdict-title { color: var(--gold); font-size: 11.5px; font-weight: 800; margin-bottom: 3px; direction: ltr; text-align: left; }
-    .verdict-sub { color: var(--silver); font-size: 10.5px; font-weight: 700; direction: ltr; text-align: left; }
+    .verdict-title { color: var(--gold); font-size: 11.5px; font-weight: 800; margin-bottom: 3px; }
+    .verdict-sub { color: var(--silver); font-size: 10.5px; font-weight: 700; }
 
     .zone-buy { background: #0e2018; border: 1px solid var(--lime); border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; }
     .zone-sell { background: #221014; border: 1px solid var(--tomato); border-radius: 8px; padding: 9px 10px; }
-    .z-hdr-buy { color: var(--lime); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; direction: ltr; text-align: left; }
-    .z-hdr-sell { color: var(--tomato); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; direction: ltr; text-align: left; }
-    .z-line { font-size: 11.5px; font-weight: 800; margin-bottom: 3px; color: var(--white); direction: ltr; text-align: left; }
-    .z-why-buy { font-size: 10.5px; color: var(--palegreen); font-weight: 600; direction: ltr; text-align: left; }
-    .z-why-sell { font-size: 10.5px; color: var(--salmon); font-weight: 600; direction: ltr; text-align: left; }
+    .z-hdr-buy { color: var(--lime); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; }
+    .z-hdr-sell { color: var(--tomato); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; }
+    .z-line { font-size: 11.5px; font-weight: 800; margin-bottom: 3px; color: var(--white); }
+    .z-why-buy { font-size: 10.5px; color: var(--palegreen); font-weight: 600; }
+    .z-why-sell { font-size: 10.5px; color: var(--salmon); font-weight: 600; }
 
     .c-lime { color: var(--lime); } .c-tomato { color: var(--tomato); } .c-gold { color: var(--gold); } .c-aqua { color: var(--aqua); } .c-sky { color: var(--deepsky); } .c-white { color: var(--white); } .c-palegreen { color: var(--palegreen); }
   </style>
@@ -205,16 +205,90 @@
       }
     };
 
+    const dictAr = [
+      ["BEST INSTITUTIONAL BUY ZONE", "أفضل منطقة شراء مؤسسية"],
+      ["BEST INSTITUTIONAL SELL ZONE", "أفضل منطقة بيع مؤسسية"],
+      ["BEST BUY ZONE", "أفضل منطقة شراء"],
+      ["BEST SELL ZONE", "أفضل منطقة بيع"],
+      ["FAVORED BY FLOW", "مدعومة بتدفق السيولة"],
+      ["BOUNCE / SUPPLY", "ارتداد / منطقة عرض"],
+      ["DEMAND FLOOR", "أرضية طلب"],
+      ["TRADE EXTREMES ONLY", "التداول من الأطراف فقط"],
+      ["Waiting for live feed...", "بانتظار البيانات الحية..."],
+      ["AI ANALYST", "المحلل المؤسسي"],
+      ["VERDICT", "الحكم"],
+      ["RANGE", "تذبذب عرضي"],
+      ["BULLISH", "صعودي"],
+      ["BEARISH", "هبوطي"],
+      ["BULL", "صاعد"],
+      ["BEAR", "هابط"],
+      ["USD NEWS: CLEAR TODAY", "الأخبار: لا توجد أخبار مؤثرة اليوم"],
+      ["CLEAR TODAY", "لا توجد أخبار مؤثرة اليوم"],
+      ["USD NEWS", "أخبار الدولار"],
+      ["NEWS", "الأخبار"],
+      ["USD WEAK", "ضعف الدولار"],
+      ["USD STRONG", "قوة الدولار"],
+      ["+GOLD", "إيجابي للذهب"],
+      ["-GOLD", "سلبي للذهب"],
+      ["ABOVE", "أعلى"],
+      ["BELOW", "أسفل"],
+      ["NEW YORK", "نيويورك"],
+      ["LONDON", "لندن"],
+      ["ASIA", "آسيا"],
+      ["NEXT IN", "تبدأ خلال"],
+      ["ACTIVE", "نشطة الآن"],
+      ["TODAY", "إحصائية اليوم"],
+      ["OPN", "صفقات مفتوحة"],
+      ["D-OPN", "افتتاح اليوم"],
+      ["DELTA", "الدلتا"],
+      ["DLT", "دلتا"],
+      ["PX", "السعر"],
+      ["USD", "الدولار"],
+      ["ENTRY", "الدخول"],
+      ["LIMIT", "أمر معلق"],
+      ["MARKET", "ماركت"],
+      ["SL", "الوقف"],
+      ["TP1", "هدف 1"],
+      ["TP2", "هدف 2"],
+      ["LOT", "اللوت"],
+      ["WHY", "السبب"],
+      ["SELL HVN", "جدار سيولة بيع"],
+      ["BUY HVN", "جدار سيولة شراء"],
+      ["PW RES", "مقاومة"],
+      ["PW SUP", "دعم"],
+      ["FVG BUY", "فجوة شرائية"],
+      ["FVG SELL", "فجوة بيعية"],
+      ["NONE", "لا يوجد"]
+    ];
+
+    function tr(txt) {
+      if (!txt || curLang === "en") return txt || "---";
+      let res = txt;
+      for (let i = 0; i < dictAr.length; i++) {
+        const re = new RegExp(dictAr[i][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        res = res.replace(re, dictAr[i][1]);
+      }
+      return res;
+    }
     function applyLang() {
       const htmlEl = document.getElementById("mainHtml");
-      htmlEl.setAttribute("dir", curLang === "ar" ? "rtl" : "ltr");
+      const isAr = curLang === "ar";
+      htmlEl.setAttribute("dir", isAr ? "rtl" : "ltr");
       htmlEl.setAttribute("lang", curLang);
       document.getElementById("langBtn").innerText = i18n[curLang].btn;
+
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (i18n[curLang][key]) el.innerText = i18n[curLang][key];
       });
-      renderTF();
+
+      const align = isAr ? "right" : "left";
+      document.querySelectorAll(".pill, .full-pill, .verdict-title, .verdict-sub, .z-hdr-buy, .z-hdr-sell, .z-line, .z-why-buy, .z-why-sell").forEach(el => {
+        el.style.direction = isAr ? "rtl" : "ltr";
+        el.style.textAlign = align;
+      });
+
+      if (latestData) updateUI(latestData);
     }
 
     function toggleLang() {
@@ -228,15 +302,15 @@
       return txt.includes(":") ? txt.split(":").slice(1).join(":").trim() : txt.trim();
     }
 
-    function colorBySign(el, text, reverse = false) {
-      if (!el || !text) return;
-      el.innerText = text;
-      const isPos = text.includes("+") || text.includes("ABOVE") || text.includes("BUY") || text.includes("▼");
-      const isNeg = text.includes("-") || text.includes("BELOW") || text.includes("SELL") || text.includes("▲");
+    function colorBySign(el, origText, displayText, reverse = false) {
+      if (!el || !origText) return;
+      el.innerText = displayText;
+      const isPos = origText.includes("+") || origText.includes("ABOVE") || origText.includes("BUY") || origText.includes("▼");
+      const isNeg = origText.includes("-") || origText.includes("BELOW") || origText.includes("SELL") || origText.includes("▲");
       if (!reverse) {
         el.style.color = isPos ? "#00ff00" : (isNeg ? "#ff6347" : "#ffd700");
       } else {
-        el.style.color = text.includes("-") ? "#00ff00" : (text.includes("+") ? "#ff6347" : "#ffd700");
+        el.style.color = origText.includes("-") ? "#00ff00" : (origText.includes("+") ? "#ff6347" : "#ffd700");
       }
     }
 
@@ -253,26 +327,27 @@
       document.getElementById("tfCardTitle").innerText = (d.timer || currentTF) + " | " + i18n[curLang].liqWord;
       
       const dltEl = document.getElementById("tfCardDlt");
-      dltEl.innerText = d.card_dlt || "DLT: ---";
-      dltEl.style.color = (d.card_dlt || "").includes("+") ? "#00ff00" : ((d.card_dlt || "").includes("-") ? "#ff6347" : "#ffd700");
+      const origDlt = d.card_dlt || "DLT: ---";
+      dltEl.innerText = tr(origDlt);
+      dltEl.style.color = origDlt.includes("+") ? "#00ff00" : (origDlt.includes("-") ? "#ff6347" : "#ffd700");
 
-      document.getElementById("tfShvn3").innerText = cleanLbl(d.shvn3);
-      document.getElementById("tfShvn2").innerText = cleanLbl(d.shvn2);
-      document.getElementById("tfShvn1").innerText = cleanLbl(d.shvn1);
-      document.getElementById("tfPoc").innerText   = cleanLbl(d.poc || d.vp_hl);
-      document.getElementById("tfBhvn1").innerText = cleanLbl(d.bhvn1);
-      document.getElementById("tfBhvn2").innerText = cleanLbl(d.bhvn2);
-      document.getElementById("tfBhvn3").innerText = cleanLbl(d.bhvn3);
-      document.getElementById("tfLvn").innerText   = cleanLbl(d.lvn);
+      document.getElementById("tfShvn3").innerText = tr(cleanLbl(d.shvn3));
+      document.getElementById("tfShvn2").innerText = tr(cleanLbl(d.shvn2));
+      document.getElementById("tfShvn1").innerText = tr(cleanLbl(d.shvn1));
+      document.getElementById("tfPoc").innerText   = tr(cleanLbl(d.poc || d.vp_hl));
+      document.getElementById("tfBhvn1").innerText = tr(cleanLbl(d.bhvn1));
+      document.getElementById("tfBhvn2").innerText = tr(cleanLbl(d.bhvn2));
+      document.getElementById("tfBhvn3").innerText = tr(cleanLbl(d.bhvn3));
+      document.getElementById("tfLvn").innerText   = tr(cleanLbl(d.lvn));
 
       const fvgRow = document.getElementById("fvgRow");
       const fvgEl = document.getElementById("tfFvg");
       const fvgTxt = d.fvg || "---";
-      fvgEl.innerText = cleanLbl(fvgTxt);
+      fvgEl.innerText = tr(cleanLbl(fvgTxt));
       const fvgCol = fvgTxt.includes("BUY") ? "#00ff00" : (fvgTxt.includes("SELL") ? "#ff6347" : "#00ffff");
       fvgRow.style.color = fvgCol;
 
-      document.getElementById("tfFlip").innerText = d.pw_flip || "---";
+      document.getElementById("tfFlip").innerText = tr(d.pw_flip || "---");
       document.getElementById("tfSup").innerText  = (d.pw_sup1 || "-") + " / " + (d.pw_sup2 || "-");
       document.getElementById("tfRes").innerText  = (d.pw_res1 || "-") + " / " + (d.pw_res2 || "-");
       document.getElementById("tfVa").innerText   = (d.vp_vah || "-") + " / " + (d.vp_val || "-");
@@ -286,61 +361,67 @@
       document.getElementById("tfObvA").innerText = (d.obv_gold || "-") + " | A+: " + (d.a_plus || "-");
     }
 
+    function updateUI(data) {
+      const brandPrefix = curLang === "ar" ? "تيرمينال عسولي V26 | " : "ASOULI V26 | ";
+      document.getElementById("symTitle").innerText = brandPrefix + (data.symbol || "GOLD");
+      const liveWord = curLang === "ar" ? "● مباشر " : "● LIVE ";
+      document.getElementById("updTime").innerText  = liveWord + (data.updated_at ? data.updated_at.split(" ")[1] : "");
+      document.getElementById("pxBox").innerText    = tr(data.price || "PX: ---");
+
+      colorBySign(document.getElementById("dxyBox"), data.dxy || "", tr(data.dxy || "USD: ---"), true);
+      colorBySign(document.getElementById("vwapBox"), data.vwap || "", tr(data.vwap || "VWAP: ---"), false);
+
+      const dopenEl = document.getElementById("dopenBox");
+      dopenEl.innerText = tr(data.dopen || "D-OPN: ---");
+      dopenEl.style.color = "#00ffff";
+
+      const deltaEl = document.getElementById("deltaBox");
+      const deltaTxt = data.delta || "DELTA: ---";
+      deltaEl.innerText = tr(deltaTxt);
+      deltaEl.style.color = (deltaTxt.includes("SELL") || deltaTxt.includes("BEAR")) ? "#ff6347" : "#00ff00";
+
+      const newsEl = document.getElementById("newsBox");
+      const newsTxt = data.news || "NEWS: ---";
+      newsEl.innerText = tr(newsTxt);
+      newsEl.style.color = newsTxt.includes("CLEAR") ? "#98fb98" : "#ffd700";
+
+      if (data.sessions && data.sessions.length >= 3) {
+        for (let i = 0; i < 3; i++) {
+          document.getElementById("s" + i + "Ti").innerText  = tr(data.sessions[i].title || "---");
+          document.getElementById("s" + i + "Val").innerText = tr(data.sessions[i].range || "---");
+        }
+      }
+
+      if (data.analyst) {
+        const vEl = document.getElementById("verdictTxt");
+        const vTxt = data.analyst.verdict || "AI ANALYST";
+        vEl.innerText = tr(vTxt);
+        const vColor = (vTxt.includes("BEAR") || vTxt.includes("SELL")) ? "#ff6347" : "#00ff00";
+        vEl.style.color = vColor;
+        document.getElementById("verdictBox").style.borderColor = vColor;
+
+        document.getElementById("verdictSub").innerText = tr((data.analyst.details || "") + " | " + (data.today_stat || ""));
+        document.getElementById("buyHdr").innerText     = tr(data.analyst.buy_hdr || "▲ BEST BUY ZONE");
+        document.getElementById("buyL1").innerText      = tr(data.analyst.buy_l1 || "---");
+        document.getElementById("buyL2").innerText      = tr(data.analyst.buy_l2 || "---");
+        document.getElementById("buyWhy").innerText     = tr(data.analyst.buy_why || "---");
+        document.getElementById("sellHdr").innerText    = tr(data.analyst.sell_hdr || "▼ BEST SELL ZONE");
+        document.getElementById("sellL1").innerText     = tr(data.analyst.sell_l1 || "---");
+        document.getElementById("sellL2").innerText     = tr(data.analyst.sell_l2 || "---");
+        document.getElementById("sellWhy").innerText    = tr(data.analyst.sell_why || "---");
+      }
+      renderTF();
+    }
+
     async function fetchLiveData() {
       try {
         const res = await fetch(DB_URL + "?t=" + Date.now());
         const data = await res.json();
         if (!data) return;
         latestData = data;
-
-        document.getElementById("symTitle").innerText = "ASOULI V26 | " + (data.symbol || "GOLD");
-        document.getElementById("updTime").innerText  = "● LIVE " + (data.updated_at ? data.updated_at.split(" ")[1] : "");
-        document.getElementById("pxBox").innerText    = data.price || "PX: ---";
-        colorBySign(document.getElementById("dxyBox"), data.dxy || "USD: ---", true);
-        colorBySign(document.getElementById("vwapBox"), data.vwap || "VWAP: ---", false);
-
-        const dopenEl = document.getElementById("dopenBox");
-        dopenEl.innerText = data.dopen || "D-OPN: ---";
-        dopenEl.style.color = "#00ffff";
-
-        const deltaEl = document.getElementById("deltaBox");
-        const deltaTxt = data.delta || "DELTA: ---";
-        deltaEl.innerText = deltaTxt;
-        deltaEl.style.color = (deltaTxt.includes("SELL") || deltaTxt.includes("BEAR")) ? "#ff6347" : "#00ff00";
-
-        const newsEl = document.getElementById("newsBox");
-        const newsTxt = data.news || "NEWS: ---";
-        newsEl.innerText = newsTxt;
-        newsEl.style.color = newsTxt.includes("CLEAR") ? "#98fb98" : "#ffd700";
-
-        if (data.sessions && data.sessions.length >= 3) {
-          for (let i = 0; i < 3; i++) {
-            document.getElementById("s" + i + "Ti").innerText  = data.sessions[i].title || "---";
-            document.getElementById("s" + i + "Val").innerText = data.sessions[i].range || "---";
-          }
-        }
-
-        if (data.analyst) {
-          const vEl = document.getElementById("verdictTxt");
-          const vTxt = data.analyst.verdict || "AI ANALYST";
-          vEl.innerText = vTxt;
-          const vColor = (vTxt.includes("BEAR") || vTxt.includes("SELL")) ? "#ff6347" : "#00ff00";
-          vEl.style.color = vColor;
-          document.getElementById("verdictBox").style.borderColor = vColor;
-
-          document.getElementById("verdictSub").innerText = (data.analyst.details || "") + " | " + (data.today_stat || "");
-          document.getElementById("buyHdr").innerText     = data.analyst.buy_hdr || "▲ BEST BUY ZONE";
-          document.getElementById("buyL1").innerText      = data.analyst.buy_l1 || "---";
-          document.getElementById("buyL2").innerText      = data.analyst.buy_l2 || "---";
-          document.getElementById("buyWhy").innerText     = data.analyst.buy_why || "---";
-          document.getElementById("sellHdr").innerText    = data.analyst.sell_hdr || "▼ BEST SELL ZONE";
-          document.getElementById("sellL1").innerText     = data.analyst.sell_l1 || "---";
-          document.getElementById("sellL2").innerText     = data.analyst.sell_l2 || "---";
-          document.getElementById("sellWhy").innerText    = data.analyst.sell_why || "---";
-        }
-        renderTF();
+        updateUI(data);
       } catch (e) {
-        document.getElementById("updTime").innerText = "RETRYING...";
+        document.getElementById("updTime").innerText = curLang === "ar" ? "إعادة المحاولة..." : "RETRYING...";
       }
     }
 
