@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Asouli Gold Terminal</title>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://telegram' + '.org/js/telegram-web-app.js';
+      s.onload = function() {
+        if (window.Telegram && window.Telegram.WebApp) {
+          window.Telegram.WebApp.ready();
+          window.Telegram.WebApp.expand();
+        }
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1f2a40;
+      --gold: #f5b041;
+      --green: #00e676;
+      --red: #ff5252;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); }
+    .header { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .symbol { font-size: 18px; font-weight: bold; color: var(--gold); }
+    .price { font-size: 20px; font-weight: 800; color: #fff; direction: ltr; }
+    .status { font-size: 11px; color: var(--green); }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .box { background: var(--card); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .box-title { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .box-val { font-size: 13px; font-weight: bold; direction: ltr; text-align: right; }
+    .sessions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .sess-box { background: var(--card); padding: 8px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+    .sess-ti { font-size: 10px; color: var(--gold); margin-bottom: 3px; }
+    .sess-val { font-size: 11px; font-weight: bold; direction: ltr; }
+    .analyst { background: linear-gradient(145deg, #162035, #101726); border: 1px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .verdict { font-size: 15px; font-weight: bold; color: var(--gold); margin-bottom: 4px; }
+    .details { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .zone-buy { background: rgba(0, 230, 118, 0.08); border: 1px solid rgba(0, 230, 118, 0.3); padding: 8px; border-radius: 8px; }
+    .zone-sell { background: rgba(255, 82, 82, 0.08); border: 1px solid rgba(255, 82, 82, 0.3); padding: 8px; border-radius: 8px; }
+    .zone-hdr { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .zone-buy .zone-hdr { color: var(--green); }
+    .zone-sell .zone-hdr { color: var(--red); }
+    .zone-line { font-size: 12px; margin: 2px 0; direction: ltr; text-align: right; }
+    .tf-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tf-btn { flex: 1; padding: 10px 0; background: var(--card); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .tf-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    .tf-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .row:last-child { border-bottom: none; }
+    .row span:first-child { color: var(--muted); }
+    .row span:last-child { font-weight: bold; direction: ltr; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="symbol" id="sym">XAUUSD</div>
+      <div class="status" id="upd">جاري الاتصال بالسحابة...</div>
+    </div>
+    <div class="price" id="px">---</div>
+  </div>
+
+  <div class="grid-4">
+    <div class="box"><div class="box-title">DXY / VWAP</div><div class="box-val" id="dxy_vwap">---</div></div>
+    <div class="box"><div class="box-title">Daily Open / Stat</div><div class="box-val" id="dopen">---</div></div>
+    <div class="box"><div class="box-title">Liquidity / Delta</div><div class="box-val" id="delta">---</div></div>
+    <div class="box"><div class="box-title">Global Flow / News</div><div class="box-val" id="flow">---</div></div>
+  </div>
+
+  <div class="sessions">
+    <div class="sess-box"><div class="sess-ti" id="s0_t">---</div><div class="sess-val" id="s0_v">---</div></div>
+    <div class="sess-box"><div class="sess-ti" id="s1_t">---</div><div class="sess-val" id="s1_v">---</div></div>
+    <div class="sess-box"><div class="sess-ti" id="s2_t">---</div><div class="sess-val" id="s2_v">---</div></div>
+  </div>
+
+  <div class="analyst">
+    <div class="verdict" id="verd">قراءة المحلل المؤسسي...</div>
+    <div class="details" id="verd_det">---</div>
+    <div class="zones">
+      <div class="zone-buy">
+        <div class="zone-hdr" id="buy_h">أفضل مناطق الشراء</div>
+        <div class="zone-line" id="buy_1">---</div>
+        <div class="zone-line" id="buy_2">---</div>
+        <div class="zone-line" style="font-size:10px;color:#94a3b8" id="buy_w">---</div>
+      </div>
+      <div class="zone-sell">
+        <div class="zone-hdr" id="sell_h">أفضل مناطق البيع</div>
+        <div class="zone-line" id="sell_1">---</div>
+        <div class="zone-line" id="sell_2">---</div>
+        <div class="zone-line" style="font-size:10px;color:#94a3b8" id="sell_w">---</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tf-tabs">
+    <button class="tf-btn active" onclick="selectTF('M5', this)">M5</button>
+    <button class="tf-btn" onclick="selectTF('M15', this)">M15</button>
+    <button class="tf-btn" onclick="selectTF('H1', this)">H1</button>
+    <button class="tf-btn" onclick="selectTF('H4', this)">H4</button>
+    <button class="tf-btn" onclick="selectTF('D1', this)">D1</button>
+  </div>
+
+  <div class="tf-panel" id="tf_data">
+    <div class="row"><span>مؤقت الشمعة</span><span id="t_timer">---</span></div>
+    <div class="row"><span>A+ Setup</span><span id="t_aplus" style="color:var(--gold)">---</span></div>
+    <div class="row"><span>Card Delta</span><span id="t_dlt">---</span></div>
+    <div class="row"><span>POC (نقطة التحكم)</span><span id="t_poc">---</span></div>
+    <div class="row"><span>VAH / VAL (H/L)</span><span id="t_va">---</span></div>
+    <div class="row"><span>PW Flip</span><span id="t_flip">---</span></div>
+    <div class="row"><span>المقاومات (R1 / R2)</span><span id="t_res" style="color:var(--red)">---</span></div>
+    <div class="row"><span>الدعوم (S1 / S2)</span><span id="t_sup" style="color:var(--green)">---</span></div>
+    <div class="row"><span>SHVN (1 / 2 / 3)</span><span id="t_shvn">---</span></div>
+    <div class="row"><span>BHVN (1 / 2 / 3)</span><span id="t_bhvn">---</span></div>
+    <div class="row"><span>Fib (Hi / 0.618 / Lo)</span><span id="t_fib">---</span></div>
+    <div class="row"><span>OBV / Buy-Sell % / Vol</span><span id="t_obv">---</span></div>
+    <div class="row"><span>FVG / LVN</span><span id="t_fvg">---</span></div>
+  </div>
+
+  <script>
+    const p1 = "asouli-terminal-default-rtdb";
+    const p2 = ".europe-west1.firebasedatabase.app";
+    const DB_URL = "https://" + p1 + p2 + "/terminal.json";
+    let currentTF = "M5";
+    let latestData = null;
+
+    function selectTF(tf, btn) {
+      currentTF = tf;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTF();
+    }
+
+    function renderTF() {
+      if (!latestData || !latestData.timeframes || !latestData.timeframes[currentTF]) return;
+      const d = latestData.timeframes[currentTF];
+      document.getElementById('t_timer').innerText = d.timer || '---';
+      document.getElementById('t_aplus').innerText = d.a_plus || '---';
+      document.getElementById('t_dlt').innerText = d.card_dlt || '---';
+      document.getElementById('t_poc').innerText = d.poc || '---';
+      document.getElementById('t_va').innerText = `${d.vp_vah || '-'} / ${d.vp_val || '-'} (${d.vp_hl || '-'})`;
+      document.getElementById('t_flip').innerText = d.pw_flip || '---';
+      document.getElementById('t_res').innerText = `${d.pw_res1 || '-'} | ${d.pw_res2 || '-'}`;
+      document.getElementById('t_sup').innerText = `${d.pw_sup1 || '-'} | ${d.pw_sup2 || '-'}`;
+      document.getElementById('t_shvn').innerText = `${d.shvn1 || '-'} | ${d.shvn2 || '-'} | ${d.shvn3 || '-'}`;
+      document.getElementById('t_bhvn').innerText = `${d.bhvn1 || '-'} | ${d.bhvn2 || '-'} | ${d.bhvn3 || '-'}`;
+      document.getElementById('t_fib').innerText = `${d.fib_hi || '-'} | ${d.fib_618 || '-'} | ${d.fib_lo || '-'}`;
+      document.getElementById('t_obv').innerText = `${d.obv_gold || '-'} | ${d.bs_pct || '-'} | ${d.vol_x || '-'}`;
+      document.getElementById('t_fvg').innerText = `${d.fvg || '-'} | ${d.lvn || '-'}`;
+    }
+
+    async function fetchTerminal() {
+      try {
+        const res = await fetch(DB_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (!data) return;
+        latestData = data;
+
+        document.getElementById('sym').innerText = data.symbol || 'XAUUSD';
+        document.getElementById('px').innerText = data.price || '---';
+        document.getElementById('upd').innerText = "محدّث: " + (data.updated_at || '');
+        document.getElementById('dxy_vwap').innerText = `${data.dxy || '-'} | ${data.vwap || '-'}`;
+        document.getElementById('dopen').innerText = `${data.dopen || '-'} | ${data.today_stat || '-'}`;
+        document.getElementById('delta').innerText = data.delta || '---';
+        document.getElementById('flow').innerText = `${data.flow || '-'} | ${data.news || '-'}`;
+
+        if (data.sessions && data.sessions.length >= 3) {
+          for (let i = 0; i < 3; i++) {
+            document.getElementById(`s${i}_t`).innerText = data.sessions[i].title || '---';
+            document.getElementById(`s${i}_v`).innerText = data.sessions[i].range || '---';
+          }
+        }
+
+        if (data.analyst) {
+          document.getElementById('verd').innerText = data.analyst.verdict || '---';
+          document.getElementById('verd_det').innerText = data.analyst.details || '---';
+          document.getElementById('buy_h').innerText = data.analyst.buy_hdr || 'مناطق الشراء';
+          document.getElementById('buy_1').innerText = data.analyst.buy_l1 || '---';
+          document.getElementById('buy_2').innerText = data.analyst.buy_l2 || '---';
+          document.getElementById('buy_w').innerText = data.analyst.buy_why || '';
+          document.getElementById('sell_h').innerText = data.analyst.sell_hdr || 'مناطق البيع';
+          document.getElementById('sell_1').innerText = data.analyst.sell_l1 || '---';
+          document.getElementById('sell_2').innerText = data.analyst.sell_l2 || '---';
+          document.getElementById('sell_w').innerText = data.analyst.sell_why || '';
+        }
+        renderTF();
+      } catch (e) {
+        document.getElementById('upd').innerText = "بانتظار إشارة MT5...";
+      }
+    }
+
+    fetchTerminal();
+    setInterval(fetchTerminal, 2500);
+  </script>
+</body>
+</html>
