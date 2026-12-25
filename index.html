@@ -611,30 +611,40 @@ fetchNewsFeeds();
         updateUI(data);
       } catch (e) { document.getElementById("updTime").innerText = "RETRYING..."; }
     }
-    applyLang();
+       applyLang();
+
     const fedRoster = {
+      "warsh": { en: "WARSH [CHAIR]", ar: "وارش [الرئيس]" },
       "bowman": { en: "BOWMAN [HAWK]", ar: "بومان [صقر]" },
+      "waller": { en: "WALLER [HAWK]", ar: "والر [صقر]" },
+      "musalem": { en: "MUSALEM [HAWK]", ar: "موسالم [صقر]" },
       "kashkari": { en: "KASHKARI [HAWK]", ar: "كاشكاري [صقر]" },
-      "schmid": { en: "SCHMID [HAWK]", ar: "شميد [صقر]" },
       "hammack": { en: "HAMMACK [HAWK]", ar: "هاماك [صقر]" },
       "logan": { en: "LOGAN [HAWK]", ar: "لوغان [صقر]" },
-      "goolsbee": { en: "GOOLSBEE [DOVE]", ar: "غولسبي [حمامة]" },
+      "schmid": { en: "SCHMID [HAWK]", ar: "شميد [صقر]" },
+      "goolsbee": { en: "GOOLSBEE [SWING]", ar: "غولسبي [متوازن]" },
       "daly": { en: "DALY [DOVE]", ar: "دالي [حمامة]" },
+      "barkin": { en: "BARKIN [SWING]", ar: "باركين [متوازن]" },
       "cook": { en: "COOK [DOVE]", ar: "كوك [حمامة]" },
-      "powell": { en: "POWELL [CHAIR]", ar: "باول [الرئيس]" },
-      "waller": { en: "WALLER [SWING]", ar: "والر [متوازن]" },
-      "williams": { en: "WILLIAMS [SWING]", ar: "ويليامز [متوازن]" },
-      "bostic": { en: "BOSTIC [SWING]", ar: "بوستيك [متوازن]" }
+      "jefferson": { en: "JEFFERSON [VICE]", ar: "جيفرسون [نائب الرئيس]" },
+      "williams": { en: "WILLIAMS [NY FED]", ar: "ويليامز [نيويورك]" },
+      "barr": { en: "BARR [GOV]", ar: "بار [محافظ]" },
+      "powell": { en: "POWELL [GOV]", ar: "باول [محافظ]" }
     };
+
     const daysMap = { "Mon": "الإثنين", "Tue": "الثلاثاء", "Wed": "الأربعاء", "Thu": "الخميس", "Fri": "الجمعة" };
 
     async function fetchNewsFeeds() {
       document.getElementById("ntFedTag").innerText = curLang === "ar" ? "الفيدرالي" : "FED";
       document.getElementById("ntBrkTag").innerText = curLang === "ar" ? "عاجل" : "FLASH";
-      const apiBase = "https://rss2json.com";
+
+      const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?rss_url=";
+      const ffFeed = "https://nfs." + "faireconomy" + ".media/ff_calendar_thisweek.xml";
+      const arFeed = "https://www." + "aljazeera" + ".net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f303/73d0e1b4-532f-45ef-b135-bfdff8b8cab9";
+      const enFeed = "https://www." + "financialjuice" + ".com/feed.ashx?xy=rss";
 
       try {
-        const ffRes = await fetch(apiBase + encodeURIComponent("https://faireconomy.media"));
+        const ffRes = await fetch(apiBase + encodeURIComponent(ffFeed));
         const ffData = await ffRes.json();
         const items = ffData.items || [];
         const speeches = items.filter(e => /USD/i.test((e.description || "") + (e.title || "")) && /speaks|testifies|press conference|fomc/i.test(e.title || ""));
@@ -662,12 +672,9 @@ fetchNewsFeeds();
       }
 
       try {
-        const feedSource = curLang === "ar"
-          ? "https://aljazeera.net"
-          : "https://financialjuice.com";
-        const newsRes = await fetch(apiBase + encodeURIComponent(feedSource));
+        const newsRes = await fetch(apiBase + encodeURIComponent(curLang === "ar" ? arFeed : enFeed));
         const newsData = await newsRes.json();
-        const kw = /(trump|tariff|china|truce|fed|powell|gold|xau|ترامب|ترمب|رسوم|الصين|هدنة|الفيدرالي|باول|الذهب|الفائدة)/i;
+        const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|ترامب|ترمب|رسوم|الصين|هدنة|الفيدرالي|وارش|باول|الذهب|الفائدة)/i;
         let headlines = [];
 
         (newsData.items || []).forEach(item => {
@@ -696,3 +703,4 @@ fetchNewsFeeds();
   </script>
 </body>
 </html>
+
