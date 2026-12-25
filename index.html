@@ -636,16 +636,13 @@ fetchNewsFeeds();
 
     const daysMap = { "Mon": "الإثنين", "Tue": "الثلاثاء", "Wed": "الأربعاء", "Thu": "الخميس", "Fri": "الجمعة" };
 
-    async function fetchNewsFeeds() {
+       async function fetchNewsFeeds() {
       document.getElementById("ntFedTag").innerText = curLang === "ar" ? "الفيدرالي" : "FED";
       document.getElementById("ntBrkTag").innerText = curLang === "ar" ? "عاجل" : "FLASH";
 
-      const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?count=25&rss_url=";
-
+      const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?rss_url=";
       const ffFeed = "https://nfs." + "faireconomy" + ".media/ff_calendar_thisweek.xml";
-      const arFeed = "https://www." + "aljazeera" + ".net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f303/73d0e1b4-532f-45ef-b135-bfdff8b8cab9";
-                 const enFeed = "https://search." + "cnbc" + ".com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114";
-
+      const enFeed = "https://search." + "cnbc" + ".com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114";
 
       try {
         const ffRes = await fetch(apiBase + encodeURIComponent(ffFeed));
@@ -676,27 +673,28 @@ fetchNewsFeeds();
       }
 
       try {
-        const newsRes = await fetch(apiBase + encodeURIComponent(curLang === "ar" ? arFeed : enFeed));
+        const newsRes = await fetch(apiBase + encodeURIComponent(enFeed));
         const newsData = await newsRes.json();
-      const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|rate|inflation|dollar|treasury|yield|economy|trade|white house)/i;
+        const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|rate|inflation|dollar|economy|trade)/i;
+        const allTitles = (newsData.items || []).map(item => (item.title || "").trim()).filter(Boolean);
 
-        let headlines = [];
-
-        (newsData.items || []).forEach(item => {
-          const cleanTitle = (item.title || "").replace(/^FinancialJuice:\s*/i, "").trim();
-          if (kw.test(cleanTitle)) headlines.push(cleanTitle);
-        });
+        const matched = allTitles.filter(t => kw.test(t));
+        const others = allTitles.filter(t => !kw.test(t));
+        const top3 = matched.concat(others).slice(0, 3);
 
         const brkEl = document.getElementById("ntBrkTxt");
-        if (headlines.length) {
-          const joined = headlines.slice(0, 3).join("   ///   ");
+        if (top3.length) {
+          let joined = top3.join("   ///   ");
+          if (curLang === "ar") {
+            try {
+              const trUrl = "https://translate." + "googleapis" + ".com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(joined);
+              const trRes = await fetch(trUrl);
+              const trJson = await trRes.json();
+              joined = trJson[0].map(x => x[0]).join("");
+            } catch (e) {}
+          }
           brkEl.innerText = joined;
           brkEl.className = /(tariff|war|emergency|رسوم|حرب|طارئ)/i.test(joined) ? "nt-marquee c-red" : "nt-marquee c-gld";
-        } else {
-          brkEl.innerText = curLang === "ar"
-            ? "مراقبة تصريحات ترامب والصين والفيدرالي — لا أخبار عاجلة الآن"
-            : "MONITORING TRUMP / CHINA / FED — NO FLASH HEADLINES NOW";
-          brkEl.className = "nt-marquee c-slv";
         }
       } catch (e) {}
     }
@@ -705,6 +703,7 @@ fetchNewsFeeds();
     setInterval(fetchLiveData, 2500);
     fetchNewsFeeds();
     setInterval(fetchNewsFeeds, 60000);
+
     // نظام عداد المتواجدين الآن (Live Presence)
     const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
     const myId = tgUser ? ("u_" + tgUser.id) : ("guest_" + Math.floor(Math.random() * 99999));
@@ -738,4 +737,4 @@ fetchNewsFeeds();
   </script>
 </body>
 </html>
- 
+
