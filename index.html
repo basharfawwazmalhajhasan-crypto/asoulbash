@@ -640,7 +640,8 @@ fetchNewsFeeds();
       document.getElementById("ntFedTag").innerText = curLang === "ar" ? "الفيدرالي" : "FED";
       document.getElementById("ntBrkTag").innerText = curLang === "ar" ? "عاجل" : "FLASH";
 
-      const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?rss_url=";
+      const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?count=25&rss_url=";
+
       const ffFeed = "https://nfs." + "faireconomy" + ".media/ff_calendar_thisweek.xml";
       const arFeed = "https://www." + "aljazeera" + ".net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f303/73d0e1b4-532f-45ef-b135-bfdff8b8cab9";
                  const enFeed = "https://search." + "cnbc" + ".com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114";
@@ -677,7 +678,8 @@ fetchNewsFeeds();
       try {
         const newsRes = await fetch(apiBase + encodeURIComponent(curLang === "ar" ? arFeed : enFeed));
         const newsData = await newsRes.json();
-        const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|ترامب|ترمب|رسوم|الصين|هدنة|الفيدرالي|وارش|باول|الذهب|الفائدة)/i;
+      const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|rate|inflation|dollar|treasury|yield|economy|trade|white house)/i;
+
         let headlines = [];
 
         (newsData.items || []).forEach(item => {
