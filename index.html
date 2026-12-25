@@ -611,7 +611,6 @@ fetchNewsFeeds();
         updateUI(data);
       } catch (e) { document.getElementById("updTime").innerText = "RETRYING..."; }
     }
-
     applyLang();
     const fedRoster = {
       "bowman": { en: "BOWMAN [HAWK]", ar: "بومان [صقر]" },
@@ -632,72 +631,68 @@ fetchNewsFeeds();
     async function fetchNewsFeeds() {
       document.getElementById("ntFedTag").innerText = curLang === "ar" ? "الفيدرالي" : "FED";
       document.getElementById("ntBrkTag").innerText = curLang === "ar" ? "عاجل" : "FLASH";
+      const apiBase = "https://rss2json.com";
 
       try {
-        const ffRes = await fetch("https://allorigins.win" + encodeURIComponent("https://faireconomy.media"));
-        const ffJson = await ffRes.json();
-        const events = JSON.parse(ffJson.contents || "[]");
-        const speeches = events.filter(e => e.country === "USD" && /speaks|testifies|press conference|fomc/i.test(e.title));
+        const ffRes = await fetch(apiBase + encodeURIComponent("https://faireconomy.media"));
+        const ffData = await ffRes.json();
+        const items = ffData.items || [];
+        const speeches = items.filter(e => /USD/i.test((e.description || "") + (e.title || "")) && /speaks|testifies|press conference|fomc/i.test(e.title || ""));
 
         if (!speeches.length) {
-          document.getElementById("ntFedTxt").innerText = curLang === "ar" ? "الفيدرالي: لا توجد خطابات مجدولة هذا الأسبوع" : "FED: NO SPEECHES SCHEDULED THIS WEEK";
+          document.getElementById("ntFedTxt").innerText = curLang === "ar"
+            ? "الفيدرالي: لا توجد خطابات مجدولة حالياً (يتحدث مع افتتاح الأسبوع)"
+            : "FED: NO SPEECHES SCHEDULED CURRENTLY";
         } else {
           const list = speeches.map(s => {
-            const dt = new Date(s.date);
+            const dt = new Date(s.pubDate);
             const dubaiStr = dt.toLocaleString("en-US", { timeZone: "Asia/Dubai", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
             const [wk, tm] = dubaiStr.split(", ");
-            const low = s.title.toLowerCase();
-            let spName = s.title.replace(/FOMC Member |Fed Chair |Speaks/gi, "").trim();
+            const low = (s.title || "").toLowerCase();
+            let spName = (s.title || "").replace(/FOMC Member |Fed Chair |Speaks/gi, "").trim();
             for (const k in fedRoster) { if (low.includes(k)) { spName = fedRoster[k][curLang]; break; } }
             return (curLang === "ar" ? (daysMap[wk] || wk) : wk.toUpperCase()) + " " + tm + " " + spName;
           });
-          document.getElementById("ntFedTxt").innerText = (curLang === "ar" ? "جدول الفيدرالي (توقيت دبي): " : "FED SCHEDULE (DUBAI): ") + list.join("   |   ");
+          document.getElementById("ntFedTxt").innerText = (curLang === "ar" ? "خطابات الفيدرالي (توقيت دبي): " : "FED SPEECHES (DUBAI): ") + list.join("   |   ");
         }
       } catch (e) {
-        document.getElementById("ntFedTxt").innerText = curLang === "ar" ? "جدول الفيدرالي: بانتظار تحديث الأسبوع" : "FED SCHEDULE: AWAITING WEEKLY FEED";
+        document.getElementById("ntFedTxt").innerText = curLang === "ar"
+          ? "الفيدرالي: بانتظار جدول الأسبوع الجديد"
+          : "FED: AWAITING NEW WEEKLY SCHEDULE";
       }
 
       try {
-        const rssUrl = curLang === "ar" ? "https://t.me" : "https://financialjuice.com";
-        const newsRes = await fetch("https://allorigins.win" + encodeURIComponent(rssUrl));
-        const newsJson = await newsRes.json();
-        const raw = newsJson.contents || "";
-        const kw = /(trump|tariff|china|truce|fed|powell|gold|xau|ترامب|رسوم|الصين|هدنة|الفيدرالي|باول|الذهب|الفائدة)/i;
+        const feedSource = curLang === "ar"
+          ? "https://aljazeera.net"
+          : "https://financialjuice.com";
+        const newsRes = await fetch(apiBase + encodeURIComponent(feedSource));
+        const newsData = await newsRes.json();
+        const kw = /(trump|tariff|china|truce|fed|powell|gold|xau|ترامب|ترمب|رسوم|الصين|هدنة|الفيدرالي|باول|الذهب|الفائدة)/i;
         let headlines = [];
 
-        if (curLang === "ar") {
-          const doc = new DOMParser().parseFromString(raw, "text/html");
-          doc.querySelectorAll(".tgme_widget_message_text").forEach(el => {
-            const t = el.innerText.replace(/\s+/g, " ").trim();
-            if (kw.test(t)) headlines.push(t.slice(0, 120));
-          });
-          headlines = headlines.slice(-3).reverse();
-        } else {
-          const xml = new DOMParser().parseFromString(raw, "text/xml");
-          xml.querySelectorAll("item title").forEach(el => {
-            const t = el.textContent.replace(/^FinancialJuice:\s*/i, "").trim();
-            if (kw.test(t)) headlines.push(t);
-          });
-          headlines = headlines.slice(0, 3);
-        }
+        (newsData.items || []).forEach(item => {
+          const cleanTitle = (item.title || "").replace(/^FinancialJuice:\s*/i, "").trim();
+          if (kw.test(cleanTitle)) headlines.push(cleanTitle);
+        });
 
         const brkEl = document.getElementById("ntBrkTxt");
         if (headlines.length) {
-          const joined = headlines.join("   ///   ");
+          const joined = headlines.slice(0, 3).join("   ///   ");
           brkEl.innerText = joined;
           brkEl.className = /(tariff|war|emergency|رسوم|حرب|طارئ)/i.test(joined) ? "nt-marquee c-red" : "nt-marquee c-gld";
         } else {
-          brkEl.innerText = curLang === "ar" ? "لا توجد تصريحات عاجلة لترامب أو الصين أو الفيدرالي حالياً" : "NO BREAKING TRUMP / CHINA / FED HEADLINES";
+          brkEl.innerText = curLang === "ar"
+            ? "مراقبة تصريحات ترامب والصين والفيدرالي — لا أخبار عاجلة الآن"
+            : "MONITORING TRUMP / CHINA / FED — NO FLASH HEADLINES NOW";
           brkEl.className = "nt-marquee c-slv";
         }
       } catch (e) {}
     }
 
-    fetchNewsFeeds();
-    setInterval(fetchNewsFeeds, 60000);
-
     fetchLiveData();
     setInterval(fetchLiveData, 2500);
+    fetchNewsFeeds();
+    setInterval(fetchNewsFeeds, 60000);
   </script>
 </body>
 </html>
