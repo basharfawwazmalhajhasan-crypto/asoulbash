@@ -129,7 +129,9 @@
       <div class="kv-row"><span class="kv-lbl" data-i18n="h6Next">CYCLE CLOSES IN</span><span class="kv-val c-cyn" id="m6Next">---</span></div>
     </div>
   </div>
-  <div class="news-ticker-wrap">
+   <div style="text-align:end; margin-bottom:4px;"><span id="onlineCount" style="color:#00e676; font-size:10px; font-weight:900;">● 1</span></div>
+
+ <div class="news-ticker-wrap">
     <div class="nt-row">
       <span class="nt-tag nt-fed" id="ntFedTag">FED</span>
       <div style="overflow:hidden; width:100%;"><span class="nt-marquee c-cyn" id="ntFedTxt">LOADING FED SCHEDULE...</span></div>
@@ -700,7 +702,37 @@ fetchNewsFeeds();
     setInterval(fetchLiveData, 2500);
     fetchNewsFeeds();
     setInterval(fetchNewsFeeds, 60000);
+    // نظام عداد المتواجدين الآن (Live Presence)
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const myId = tgUser ? ("u_" + tgUser.id) : ("guest_" + Math.floor(Math.random() * 99999));
+    const myName = tgUser ? (tgUser.first_name || "Trader") : "Guest";
+    const dbBase = "https://asouli-terminal-default-rtdb." + "europe-west1.firebasedatabase" + ".app/online";
+
+    async function pingPresence() {
+      try {
+        await fetch(dbBase + "/" + myId + ".json", {
+          method: "PUT",
+          body: JSON.stringify({ name: myName, ts: Date.now() })
+        });
+        const res = await fetch(dbBase + ".json");
+        const all = await res.json() || {};
+        const now = Date.now();
+        let active = 0;
+        for (const k in all) {
+          if (now - (all[k].ts || 0) < 25000) active++;
+          else fetch(dbBase + "/" + k + ".json", { method: "DELETE" });
+        }
+        document.getElementById("onlineCount").innerText = "● " + Math.max(1, active);
+      } catch (e) {}
+    }
+
+    window.addEventListener("beforeunload", () => {
+      navigator.sendBeacon(dbBase + "/" + myId + ".json", "null");
+    });
+
+    pingPresence();
+    setInterval(pingPresence, 10000);
   </script>
 </body>
 </html>
-
+ 
