@@ -643,7 +643,8 @@ fetchNewsFeeds();
       const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?rss_url=";
       const ffFeed = "https://nfs." + "faireconomy" + ".media/ff_calendar_thisweek.xml";
       const arFeed = "https://www." + "aljazeera" + ".net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f303/73d0e1b4-532f-45ef-b135-bfdff8b8cab9";
-      const enFeed = "https://www." + "financialjuice" + ".com/feed.ashx?xy=rss";
+            const enFeed = "https://news." + "google" + ".com/rss/search?q=Trump+OR+Fed+OR+Gold+OR+China+tariff&hl=en-US&gl=US&ceid=US:en";
+
 
       try {
         const ffRes = await fetch(apiBase + encodeURIComponent(ffFeed));
