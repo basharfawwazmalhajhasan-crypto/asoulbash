@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Asouli Institutional Terminal</title>
+  <title>Asouli Quant Desk PRO</title>
   <script>
     (function() {
       var s = document.createElement('script');
@@ -12,8 +12,8 @@
         if (window.Telegram && window.Telegram.WebApp) {
           window.Telegram.WebApp.ready();
           window.Telegram.WebApp.expand();
-          window.Telegram.WebApp.setHeaderColor('#182130');
-          window.Telegram.WebApp.setBackgroundColor('#0a0e14');
+          window.Telegram.WebApp.setHeaderColor('#0d131f');
+          window.Telegram.WebApp.setBackgroundColor('#06090f');
         }
       };
       document.head.appendChild(s);
@@ -21,157 +21,203 @@
   </script>
   <style>
     :root {
-      --bg: #0a0e14;
-      --panel: #101620;
-      --header: #182130;
-      --border: #2d3a4e;
-      --gold: #ffd700;
-      --lime: #00ff00;
-      --palegreen: #98fb98;
-      --tomato: #ff6347;
-      --salmon: #ffa07a;
-      --aqua: #00ffff;
-      --deepsky: #00bfff;
-      --silver: #c0c0c0;
-      --white: #ffffff;
+      --bg: #06090f; --panel: #0c111b; --panel-alt: #111826; --header: #151e2e; --border: #202d42;
+      --gold: #ffd700; --amber: #f59e0b; --lime: #00e676; --tomato: #ff5252; --aqua: #38bdf8; --silver: #94a3b8; --white: #f8fafc;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
-    html, body { background-color: #0a0e14 !important; color: #ffffff !important; padding: 8px; padding-bottom: 24px; }
-    
-    .top-bar {
-      background: var(--header); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    }
-    .brand { color: var(--gold); font-weight: 800; font-size: 12.5px; letter-spacing: 0.3px; }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
-    .lang-btn {
-      background: rgba(255, 215, 0, 0.15); color: var(--gold); border: 1px solid var(--gold);
-      padding: 2px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 800; cursor: pointer;
-    }
-    .live-badge { background: rgba(0, 255, 0, 0.12); color: var(--lime); border: 1px solid var(--lime); padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 800; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html, body { background-color: var(--bg) !important; color: var(--white) !important; padding: 7px; padding-bottom: 24px; font-variant-numeric: tabular-nums; }
+    .top-bar { background: var(--header); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: var(--gold); font-weight: 900; font-size: 12px; letter-spacing: 0.4px; }
+    .sub-live { font-size: 10px; font-weight: 700; color: var(--silver); margin-top: 1px; }
+    .top-btns { display: flex; gap: 4px; align-items: center; }
+    .mini-btn { background: rgba(255,255,255,0.05); color: var(--silver); border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .mini-btn.on { color: var(--gold); border-color: var(--gold); background: rgba(255,215,0,0.1); }
+    .hero-strip { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .hero-px { font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: -0.4px; }
+    .hero-mag { font-size: 10.5px; font-weight: 800; color: var(--gold); text-align: right; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
-    .pill { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: var(--white); }
-    .full-pill { background: #121824; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 800; margin-bottom: 7px; }
-
-    .sess-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
-    .sess-box { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 6px 5px; text-align: center; }
-    .sess-ti { font-size: 9.5px; color: var(--gold); font-weight: 800; margin-bottom: 2px; }
-    .sess-val { font-size: 9.5px; color: var(--aqua); font-weight: 700; }
-
-    .tf-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 7px; }
-    .tf-btn {
-      background: var(--header); border: 1px solid var(--border); color: var(--silver);
-      padding: 8px 0; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .tf-btn.active { background: var(--gold); color: #0a0e14; border-color: var(--gold); }
-
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 7px; }
-    .card-hdr { display: flex; justify-content: space-between; align-items: center; background: var(--header); margin: -10px -10px 8px -10px; padding: 7px 10px; border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 800; color: var(--aqua); }
-    
-    .data-row { display: flex; justify-content: space-between; padding: 4.5px 0; font-size: 11.5px; border-bottom: 1px solid rgba(45, 58, 78, 0.45); }
-    .data-row:last-child { border-bottom: none; }
-    .lbl { color: var(--silver); font-weight: 700; }
-    .val { font-weight: 800; direction: ltr; }
-
-    .liq-box { background: #0d131c; border: 1px solid var(--border); border-radius: 7px; padding: 8px; margin-bottom: 7px; }
-    .liq-row { display: flex; justify-content: space-between; padding: 3.5px 4px; font-size: 11.5px; font-weight: 800; }
-    .liq-row span:last-child { direction: ltr; }
-    .poc-highlight { background: #231e0f; border: 1px solid var(--gold); border-radius: 5px; padding: 5px 6px; margin: 4px 0; color: var(--gold); }
-
-    .verdict-box { background: #161c28; border: 1px solid var(--gold); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
-    .verdict-title { color: var(--gold); font-size: 11.5px; font-weight: 800; margin-bottom: 3px; }
-    .verdict-sub { color: var(--silver); font-size: 10.5px; font-weight: 700; }
-
-    .zone-buy { background: #0e2018; border: 1px solid var(--lime); border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; }
-    .zone-sell { background: #221014; border: 1px solid var(--tomato); border-radius: 8px; padding: 9px 10px; }
-    .z-hdr-buy { color: var(--lime); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; }
-    .z-hdr-sell { color: var(--tomato); font-weight: 800; font-size: 11.5px; margin-bottom: 4px; }
-    .z-line { font-size: 11.5px; font-weight: 800; margin-bottom: 3px; color: var(--white); }
-    .z-why-buy { font-size: 10.5px; color: var(--palegreen); font-weight: 600; }
-    .z-why-sell { font-size: 10.5px; color: var(--salmon); font-weight: 600; }
-
-    .c-lime { color: var(--lime); } .c-tomato { color: var(--tomato); } .c-gold { color: var(--gold); } .c-aqua { color: var(--aqua); } .c-sky { color: var(--deepsky); } .c-white { color: var(--white); } .c-palegreen { color: var(--palegreen); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+    .cell { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 10.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .cell-lbl { color: var(--silver); font-size: 9.5px; }
+    .sess-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+    .sess-box { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 5px 4px; text-align: center; }
+    .sess-ti { font-size: 9.5px; font-weight: 800; margin-bottom: 2px; }
+    .sess-val { font-size: 10px; font-weight: 800; color: var(--gold); }
+    .energy-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; }
+    .energy-hdr { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; margin-bottom: 5px; }
+    .bar-track { height: 5px; background: #1a2333; border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
+    .bar-fill-liq { height: 100%; background: var(--lime); width: 0%; transition: width 0.3s; }
+    .bar-track-sm { height: 2.5px; background: #1a2333; border-radius: 2px; overflow: hidden; }
+    .bar-fill-dlt { height: 100%; background: var(--aqua); width: 0%; transition: width 0.3s; }
+    .tf-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 6px; }
+    .tf-btn { background: var(--panel-alt); border: 1px solid var(--border); color: var(--silver); padding: 6px 2px; border-radius: 7px; font-weight: 800; font-size: 11px; cursor: pointer; text-align: center; }
+    .tf-btn.active { background: var(--gold); color: #06090f; border-color: var(--gold); }
+    .tf-sub { display: block; font-size: 8.5px; font-weight: 800; margin-top: 1px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 6px; }
+    .card-hdr { display: flex; justify-content: space-between; align-items: center; background: var(--header); margin: -8px -8px 7px -8px; padding: 6px 9px; border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--border); font-size: 10.5px; font-weight: 800; color: var(--aqua); }
+    .lad-row { padding: 3.5px 4px; border-bottom: 1px solid rgba(32,45,66,0.4); }
+    .lad-row:last-child { border-bottom: none; }
+    .lad-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; margin-bottom: 2px; }
+    .lad-bars { display: flex; flex-direction: column; gap: 1.5px; }
+    .lad-b1 { height: 3.5px; border-radius: 2px; opacity: 0.85; }
+    .lad-b2 { height: 1.5px; border-radius: 1px; opacity: 0.75; }
+    .poc-row { background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 6px; padding: 5px 6px; margin: 3px 0; }
+    .x-tag { display: inline-block; font-size: 8.5px; font-weight: 900; line-height: 1; padding: 1.5px 3.5px; border-radius: 4px; margin-left: 3px; vertical-align: middle; background: rgba(255, 215, 0, 0.16); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.5); cursor: pointer; }
+    .x-tag.x3 { background: rgba(245, 158, 11, 0.28); color: #fff; border-color: var(--gold); }
+    .tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 6px; }
+    .tri-box { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px; padding: 5px 4px; text-align: center; }
+    .tri-lbl { font-size: 9px; color: var(--silver); font-weight: 700; margin-bottom: 2px; }
+    .tri-val { font-size: 10.5px; font-weight: 900; }
+    .kv-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px; font-size: 11px; border-bottom: 1px solid rgba(32,45,66,0.5); }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-lbl { color: var(--silver); font-weight: 700; }
+    .kv-val { font-weight: 800; }
+    .verdict-bar { background: var(--panel-alt); border: 1px solid var(--gold); border-radius: 7px; padding: 6px 8px; margin-bottom: 6px; }
+    .v-main { font-size: 11.5px; font-weight: 900; }
+    .v-sub { font-size: 10px; color: var(--silver); font-weight: 700; margin-top: 2px; }
+    .exec-box { border-radius: 7px; padding: 7px 8px; margin-bottom: 6px; border: 1px solid; }
+    .exec-buy { background: rgba(0, 230, 118, 0.05); border-color: rgba(0, 230, 118, 0.35); }
+    .exec-sell { background: rgba(255, 82, 82, 0.05); border-color: rgba(255, 82, 82, 0.35); }
+    .exec-hdr { font-size: 10.5px; font-weight: 900; margin-bottom: 3px; display: flex; justify-content: space-between; }
+    .exec-line { font-size: 11px; font-weight: 800; margin-bottom: 2px; color: var(--white); }
+    .exec-why { font-size: 9.5px; color: var(--silver); font-weight: 600; }
+    .cp-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--aqua); font-size: 9px; padding: 1px 5px; border-radius: 4px; cursor: pointer; margin-left: 4px; }
+    .calc-bar { display: flex; justify-content: space-between; align-items: center; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 10.5px; font-weight: 800; }
+    .calc-in { width: 52px; background: #06090f; border: 1px solid var(--border); color: var(--gold); font-weight: 800; font-size: 10.5px; padding: 2px 4px; border-radius: 4px; text-align: center; }
+    .toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #06090f; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; display: none; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    .zen-hide { display: block; }
+    body.zen-mode .zen-hide { display: none !important; }
+    .c-grn { color: var(--lime) !important; } .c-red { color: var(--tomato) !important; } .c-gld { color: var(--gold) !important; } .c-cyn { color: var(--aqua) !important; } .c-slv { color: var(--silver) !important; }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="brand" id="symTitle">ASOULI V26 | XAUUSD</div>
-    <div class="top-actions">
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()">عربي</button>
-      <div class="live-badge" id="updTime">CONNECTING...</div>
+  
+<div class="top-bar">
+    <div>
+      <div class="brand" id="symTitle">ASOULI QUANT DESK | XAUUSD</div>
+      <div class="sub-live" id="updTime">CONNECTING...</div>
+    </div>
+    <div class="top-btns">
+      <button class="mini-btn on" onclick="open6H()">6H LIQ</button>
+      <button class="mini-btn" id="sndBtn" onclick="toggleSound()">SND</button>
+      <button class="mini-btn" id="zenBtn" onclick="toggleZen()">SNP</button>
+      <button class="mini-btn on" id="langBtn" onclick="toggleLang()">عربي</button>
     </div>
   </div>
 
-  <div class="grid-2">
-    <div class="pill c-white" id="pxBox">PX: ---</div>
-    <div class="pill" id="dxyBox">USD: ---</div>
-    <div class="pill" id="vwapBox">VWAP: ---</div>
-    <div class="pill" id="dopenBox">D-OPN: ---</div>
+  <!-- 6H Institutional Liquidity Digest Modal -->
+  <div id="modal6H" style="display:none; position:fixed; inset:0; background:rgba(6,9,15,0.88); z-index:998; padding:14px; align-items:center; justify-content:center;">
+    <div style="background:#0e1522; border:1.5px solid #ffd700; border-radius:12px; padding:12px; width:100%; max-width:420px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #202d42; padding-bottom:7px; margin-bottom:9px;">
+        <span style="color:#ffd700; font-weight:900; font-size:12px;" data-i18n="h6Title">6-HOUR LIQUIDITY CONCENTRATION</span>
+        <button class="mini-btn" onclick="close6H()">✕</button>
+      </div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Stat">CYCLE STATUS</span><span class="kv-val" id="m6Stat">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Poc">6H MAX VOL (POC)</span><span class="kv-val c-gld" id="m6Poc">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Buy">DOMINANT BUY WALL</span><span class="kv-val c-grn" id="m6Buy">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Sell">DOMINANT SELL WALL</span><span class="kv-val c-red" id="m6Sell">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Dlt">6H NET DELTA & FLOW</span><span class="kv-val" id="m6Dlt">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Next">CYCLE CLOSES IN</span><span class="kv-val c-cyn" id="m6Next">---</span></div>
+    </div>
   </div>
 
-  <div class="full-pill" id="deltaBox">DELTA: Loading...</div>
-  <div class="full-pill c-palegreen" id="newsBox">NEWS: Loading...</div>
+  <div class="hero-strip">
+    <div class="hero-px" id="pxBox">---</div>
+    <div class="hero-mag" id="magBox">MAGNET: ---</div>
+  </div>
 
-  <div class="sess-grid">
-    <div class="sess-box"><div class="sess-ti" id="s0Ti">ASIA</div><div class="sess-val" id="s0Val">---</div></div>
-    <div class="sess-box"><div class="sess-ti" id="s1Ti">LONDON</div><div class="sess-val" id="s1Val">---</div></div>
-    <div class="sess-box"><div class="sess-ti" id="s2Ti">NEW YORK</div><div class="sess-val" id="s2Val">---</div></div>
+  <div class="grid-2 zen-hide">
+    <div class="cell"><span class="cell-lbl" data-i18n="vwap">VWAP</span><span id="vwapBox">---</span></div>
+    <div class="cell"><span class="cell-lbl" data-i18n="dopn">D-OPEN</span><span id="dopenBox">---</span></div>
+    <div class="cell"><span class="cell-lbl" data-i18n="dxy">DXY</span><span id="dxyBox">---</span></div>
+    <div class="cell"><span class="cell-lbl" data-i18n="news">NEWS</span><span id="newsBox">---</span></div>
+  </div>
+
+  <div class="sess-grid zen-hide">
+    <div class="sess-box" id="s0Box"><div class="sess-ti" id="s0Ti">ASIA</div><div class="sess-val" id="s0Val">---</div></div>
+    <div class="sess-box" id="s1Box"><div class="sess-ti" id="s1Ti">LONDON</div><div class="sess-val" id="s1Val">---</div></div>
+    <div class="sess-box" id="s2Box"><div class="sess-ti" id="s2Ti">NEW YORK</div><div class="sess-val" id="s2Val">---</div></div>
+  </div>
+
+  <div class="energy-card zen-hide">
+    <div class="energy-hdr">
+      <span id="enLiqLbl" class="c-slv">LIQ: ---</span>
+      <span id="enSynLbl" class="c-slv">NO FEED</span>
+      <span id="enDltLbl" class="c-slv">DLT: ---</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill-liq" id="enLiqBar"></div></div>
+    <div class="bar-track-sm"><div class="bar-fill-dlt" id="enDltBar"></div></div>
   </div>
 
   <div class="tf-tabs">
-    <button class="tf-btn active" onclick="selectTF('M5', this)">M5</button>
-    <button class="tf-btn" onclick="selectTF('M15', this)">M15</button>
-    <button class="tf-btn" onclick="selectTF('H1', this)">H1</button>
-    <button class="tf-btn" onclick="selectTF('H4', this)">H4</button>
-    <button class="tf-btn" onclick="selectTF('D1', this)">D1</button>
+    <button class="tf-btn active" onclick="selectTF('M5', this)">M5<span class="tf-sub" id="tab_M5">---</span></button>
+    <button class="tf-btn" onclick="selectTF('M15', this)">M15<span class="tf-sub" id="tab_M15">---</span></button>
+    <button class="tf-btn" onclick="selectTF('H1', this)">H1<span class="tf-sub" id="tab_H1">---</span></button>
+    <button class="tf-btn" onclick="selectTF('H4', this)">H4<span class="tf-sub" id="tab_H4">---</span></button>
+    <button class="tf-btn" onclick="selectTF('D1', this)">D1<span class="tf-sub" id="tab_D1">---</span></button>
   </div>
 
-  <div class="card">
+  <div class="card zen-hide">
     <div class="card-hdr">
       <span id="tfCardTitle">M5 LIQUIDITY WALLS</span>
       <span id="tfCardDlt">DLT: ---</span>
     </div>
-
-    <div class="liq-box">
-      <div class="liq-row c-tomato"><span data-i18n="shvn3">SELL HVN 3</span><span id="tfShvn3">---</span></div>
-      <div class="liq-row c-tomato"><span data-i18n="shvn2">SELL HVN 2</span><span id="tfShvn2">---</span></div>
-      <div class="liq-row c-tomato"><span data-i18n="shvn1">SELL HVN 1</span><span id="tfShvn1">---</span></div>
-      <div class="liq-row poc-highlight"><span data-i18n="poc">MAIN HL (POC)</span><span id="tfPoc">---</span></div>
-      <div class="liq-row c-lime"><span data-i18n="bhvn1">BUY HVN 1</span><span id="tfBhvn1">---</span></div>
-      <div class="liq-row c-lime"><span data-i18n="bhvn2">BUY HVN 2</span><span id="tfBhvn2">---</span></div>
-      <div class="liq-row c-lime"><span data-i18n="bhvn3">BUY HVN 3</span><span id="tfBhvn3">---</span></div>
-      <div class="liq-row c-aqua" style="border-top:1px solid #1f2a40; margin-top:4px; padding-top:5px;"><span data-i18n="lvn">LVN FAST VOID</span><span id="tfLvn">---</span></div>
-      <div class="liq-row" id="fvgRow"><span data-i18n="fvg">FVG ZONE</span><span id="tfFvg">---</span></div>
+    <div id="ladderWrap"></div>
+    <div class="kv-row" style="margin-top:4px; border-top:1px solid var(--border); padding-top:5px;">
+      <span class="kv-lbl" data-i18n="lvn">LVN VOID</span>
+      <span class="kv-val c-cyn" id="tfLvn">---</span>
     </div>
-
-    <div class="data-row"><span class="lbl" data-i18n="flip">PW FLIP</span><span class="val c-aqua" id="tfFlip">---</span></div>
-    <div class="data-row"><span class="lbl" data-i18n="sup">PW SUP 1 / SUP 2</span><span class="val c-lime" id="tfSup">---</span></div>
-    <div class="data-row"><span class="lbl" data-i18n="res">PW RES 1 / RES 2</span><span class="val c-tomato" id="tfRes">---</span></div>
-    <div class="data-row"><span class="lbl" data-i18n="va">VP VAH / VAL</span><span class="val c-sky" id="tfVa">---</span></div>
-    <div class="data-row"><span class="lbl" data-i18n="flow">BUY/SELL % & VOL X</span><span class="val" id="tfFlow">---</span></div>
-    <div class="data-row"><span class="lbl" data-i18n="fib">FIB (HI / 0.618 / LO)</span><span class="val c-gold" id="tfFib">---</span></div>
-    <div class="data-row"><span class="lbl" data-i18n="obv">OBV GOLD & A+ EXACT</span><span class="val c-gold" id="tfObvA">---</span></div>
+    <div class="kv-row">
+      <span class="kv-lbl" data-i18n="fvg">FVG ZONE</span>
+      <span class="kv-val" id="tfFvg">---</span>
+    </div>
   </div>
 
-  <div class="verdict-box" id="verdictBox">
-    <div class="verdict-title" id="verdictTxt">AI ANALYST: Waiting for live feed...</div>
-    <div class="verdict-sub" id="verdictSub">---</div>
+  <div class="card zen-hide">
+    <div class="card-hdr">
+      <span data-i18n="valFibHdr">VALUE AREA & FIBONACCI 3-TIER</span>
+      <span id="tfAplus" class="c-gld">A+: ---</span>
+    </div>
+    <div class="tri-grid">
+      <div class="tri-box"><div class="tri-lbl">VAH (HIGH)</div><div class="tri-val c-red" id="vaH">---</div></div>
+      <div class="tri-box" style="border-color:var(--gold)"><div class="tri-lbl c-gld">POC (CORE)</div><div class="tri-val c-gld" id="vaPoc">---</div></div>
+      <div class="tri-box"><div class="tri-lbl">VAL (LOW)</div><div class="tri-val c-grn" id="vaL">---</div></div>
+    </div>
+    <div class="tri-grid">
+      <div class="tri-box"><div class="tri-lbl" data-i18n="fibHi">FIB HIGH (SELL)</div><div class="tri-val c-red" id="fibHi">---</div></div>
+      <div class="tri-box" style="border-color:var(--gold)"><div class="tri-lbl c-gld" data-i18n="fib618">FIB 0.618</div><div class="tri-val c-gld" id="fib618">---</div></div>
+      <div class="tri-box"><div class="tri-lbl" data-i18n="fibLo">FIB LOW (BUY)</div><div class="tri-val c-grn" id="fibLo">---</div></div>
+    </div>
+    <div class="kv-row"><span class="kv-lbl" data-i18n="res">PW RES 1 / RES 2</span><span class="kv-val c-red" id="tfRes">---</span></div>
+    <div class="kv-row"><span class="kv-lbl" data-i18n="sup">PW SUP 1 / SUP 2</span><span class="kv-val c-grn" id="tfSup">---</span></div>
+    <div class="kv-row"><span class="kv-lbl" data-i18n="flip">PW FLIP</span><span class="kv-val c-cyn" id="tfFlip">---</span></div>
+    <div class="kv-row"><span class="kv-lbl" data-i18n="obv">OBV & FLOW</span><span class="kv-val" id="tfObv">---</span></div>
   </div>
 
-  <div class="zone-buy">
-    <div class="z-hdr-buy" id="buyHdr">▲ BEST INSTITUTIONAL BUY ZONE</div>
-    <div class="z-line" id="buyL1">---</div>
-    <div class="z-line c-aqua" id="buyL2">---</div>
-    <div class="z-why-buy" id="buyWhy">---</div>
+  <div class="card">
+    <div class="verdict-bar" id="verdictBox">
+      <div class="v-main" id="verdictTxt">AI ANALYST: WAITING...</div>
+      <div class="v-sub" id="verdictSub">---</div>
+    </div>
+    <div class="exec-box exec-buy">
+      <div class="exec-hdr"><span class="c-grn" id="buyHdr">BUY ZONE</span><span class="c-cyn" id="buyRR">---</span></div>
+      <div class="exec-line" id="buyL1">---</div>
+      <div class="exec-line c-cyn" id="buyL2">---</div>
+      <div class="exec-why" id="buyWhy">---</div>
+    </div>
+    <div class="exec-box exec-sell">
+      <div class="exec-hdr"><span class="c-red" id="sellHdr">SELL ZONE</span><span class="c-gld" id="sellRR">---</span></div>
+      <div class="exec-line" id="sellL1">---</div>
+      <div class="exec-line c-gld" id="sellL2">---</div>
+      <div class="exec-why" id="sellWhy">---</div>
+    </div>
+    <div class="calc-bar">
+      <span>BAL $<input type="number" class="calc-in" id="calcBal" value="1000" oninput="calcLot()" /></span>
+      <span>RISK <input type="number" class="calc-in" id="calcRisk" value="1" step="0.5" oninput="calcLot()" />%</span>
+      <span class="c-gld" id="calcOut">LOT: 0.10</span>
+    </div>
   </div>
-
-  <div class="zone-sell">
-    <div class="z-hdr-sell" id="sellHdr">▼ BEST INSTITUTIONAL SELL ZONE</div>
-    <div class="z-line" id="sellL1">---</div>
-    <div class="z-line c-gold" id="sellL2">---</div>
-    <div class="z-why-sell" id="sellWhy">---</div>
-  </div>
+  <div class="toast" id="toastMsg">COPIED</div>
   <script>
     const h1 = "asouli-terminal-default-rtdb";
     const h2 = ".europe-west1.firebasedatabase.app";
@@ -179,86 +225,42 @@
     let currentTF = "M5";
     let latestData = null;
     let curLang = localStorage.getItem("asouli_lang") || "en";
+    let soundOn = false;
+    let lastVerdict = "";
+    const TFS = ["M5", "M15", "H1", "H4", "D1"];
 
     const i18n = {
       en: {
-        btn: "عربي",
-        shvn3: "SELL HVN 3", shvn2: "SELL HVN 2", shvn1: "SELL HVN 1",
-        poc: "MAIN HL (POC)",
-        bhvn1: "BUY HVN 1", bhvn2: "BUY HVN 2", bhvn3: "BUY HVN 3",
-        lvn: "LVN FAST VOID", fvg: "FVG ZONE",
-        flip: "PW FLIP", sup: "PW SUP 1 / SUP 2", res: "PW RES 1 / RES 2",
-        va: "VP VAH / VAL", flow: "BUY/SELL % & VOL X",
-        fib: "FIB (HI / 0.618 / LO)", obv: "OBV GOLD & A+ EXACT",
-        liqWord: "LIQUIDITY"
+        btn: "عربي", vwap: "VWAP", dopn: "D-OPEN", dxy: "DXY", news: "NEWS",
+        lvn: "LVN VOID", fvg: "FVG ZONE", valFibHdr: "VALUE AREA & FIBONACCI 3-TIER",
+        fibHi: "FIB HIGH (SELL)", fib618: "FIB 0.618", fibLo: "FIB LOW (BUY)",
+        res: "PW RES 1 / RES 2", sup: "PW SUP 1 / SUP 2", flip: "PW FLIP", obv: "OBV & FLOW",
+        liqWord: "LIQUIDITY WALLS", h6Title: "6-HOUR LIQUIDITY CONCENTRATION",
+        h6Stat: "CYCLE STATUS", h6Poc: "6H MAX VOL (POC)", h6Buy: "DOMINANT BUY WALL",
+        h6Sell: "DOMINANT SELL WALL", h6Dlt: "6H NET DELTA & FLOW", h6Next: "CYCLE CLOSES IN"
       },
       ar: {
-        btn: "EN",
-        shvn3: "جدار سيولة بيع 3", shvn2: "جدار سيولة بيع 2", shvn1: "جدار سيولة بيع 1",
-        poc: "نقطة التحكم الرئيسية (POC)",
-        bhvn1: "جدار سيولة شراء 1", bhvn2: "جدار سيولة شراء 2", bhvn3: "جدار سيولة شراء 3",
-        lvn: "فراغ السيولة السريع (LVN)", fvg: "منطقة الفجوة (FVG)",
-        flip: "نقطة الانعكاس (PW FLIP)", sup: "الدعوم (SUP 1 / SUP 2)", res: "المقاومات (RES 1 / RES 2)",
-        va: "حدود القيمة (VAH / VAL)", flow: "نسبة الشراء/البيع والسيولة",
-        fib: "فيبوناتشي (قمة / 0.618 / قاع)", obv: "مؤشر OBV ونقطة A+",
-        liqWord: "السيولة والمستويات"
+        btn: "EN", vwap: "ارتكاز VWAP", dopn: "افتتاح اليوم", dxy: "مؤشر الدولار", news: "الأخبار",
+        lvn: "فراغ السيولة LVN", fvg: "منطقة الفجوة FVG", valFibHdr: "منطقة القيمة والفيبوناتشي الثلاثي",
+        fibHi: "قمة الفيبو (بيع)", fib618: "النسبة الذهبية 0.618", fibLo: "قاع الفيبو (شراء)",
+        res: "المقاومات RES 1 / 2", sup: "الدعوم SUP 1 / 2", flip: "نقطة الانعكاس FLIP", obv: "مؤشر OBV والتدفق",
+        liqWord: "جدران السيولة", h6Title: "ملخص تركز السيولة (آخر 6 ساعات)",
+        h6Stat: "حالة الدورة", h6Poc: "أعلى نقطة فوليوم (6H POC)", h6Buy: "أقوى جدار شراء",
+        h6Sell: "أقوى جدار بيع", h6Dlt: "صافي الدلتا ونسبة السيولة", h6Next: "موعد إغلاق الدورة القادمة"
       }
     };
 
     const dictAr = [
-      ["BEST INSTITUTIONAL BUY ZONE", "أفضل منطقة شراء مؤسسية"],
-      ["BEST INSTITUTIONAL SELL ZONE", "أفضل منطقة بيع مؤسسية"],
-      ["BEST BUY ZONE", "أفضل منطقة شراء"],
-      ["BEST SELL ZONE", "أفضل منطقة بيع"],
-      ["FAVORED BY FLOW", "مدعومة بتدفق السيولة"],
-      ["BOUNCE / SUPPLY", "ارتداد / منطقة عرض"],
-      ["DEMAND FLOOR", "أرضية طلب"],
-      ["TRADE EXTREMES ONLY", "التداول من الأطراف فقط"],
-      ["Waiting for live feed...", "بانتظار البيانات الحية..."],
-      ["AI ANALYST", "المحلل المؤسسي"],
-      ["VERDICT", "الحكم"],
-      ["RANGE", "تذبذب عرضي"],
-      ["BULLISH", "صعودي"],
-      ["BEARISH", "هبوطي"],
-      ["BULL", "صاعد"],
-      ["BEAR", "هابط"],
-      ["USD NEWS: CLEAR TODAY", "الأخبار: لا توجد أخبار مؤثرة اليوم"],
-      ["CLEAR TODAY", "لا توجد أخبار مؤثرة اليوم"],
-      ["USD NEWS", "أخبار الدولار"],
-      ["NEWS", "الأخبار"],
-      ["USD WEAK", "ضعف الدولار"],
-      ["USD STRONG", "قوة الدولار"],
-      ["+GOLD", "إيجابي للذهب"],
-      ["-GOLD", "سلبي للذهب"],
-      ["ABOVE", "أعلى"],
-      ["BELOW", "أسفل"],
-      ["NEW YORK", "نيويورك"],
-      ["LONDON", "لندن"],
-      ["ASIA", "آسيا"],
-      ["NEXT IN", "تبدأ خلال"],
-      ["ACTIVE", "نشطة الآن"],
-      ["TODAY", "إحصائية اليوم"],
-      ["OPN", "صفقات مفتوحة"],
-      ["D-OPN", "افتتاح اليوم"],
-      ["DELTA", "الدلتا"],
-      ["DLT", "دلتا"],
-      ["PX", "السعر"],
-      ["USD", "الدولار"],
-      ["ENTRY", "الدخول"],
-      ["LIMIT", "أمر معلق"],
-      ["MARKET", "ماركت"],
-      ["SL", "الوقف"],
-      ["TP1", "هدف 1"],
-      ["TP2", "هدف 2"],
-      ["LOT", "اللوت"],
-      ["WHY", "السبب"],
-      ["SELL HVN", "جدار سيولة بيع"],
-      ["BUY HVN", "جدار سيولة شراء"],
-      ["PW RES", "مقاومة"],
-      ["PW SUP", "دعم"],
-      ["FVG BUY", "فجوة شرائية"],
-      ["FVG SELL", "فجوة بيعية"],
-      ["NONE", "لا يوجد"]
+      ["BEST INSTITUTIONAL BUY ZONE", "أفضل منطقة شراء مؤسسية"], ["BEST INSTITUTIONAL SELL ZONE", "أفضل منطقة بيع مؤسسية"],
+      ["FAVORED BY FLOW", "مدعومة بالتدفق"], ["BOUNCE / SUPPLY", "ارتداد / عرض"], ["DEMAND FLOOR", "أرضية طلب"],
+      ["TRADE EXTREMES ONLY", "التداول من الأطراف فقط"], ["ACCUMULATION (BUY)", "تجميع شرائي مؤسسي"],
+      ["DISTRIBUTION (SELL)", "تصريف بيعي مؤسسي"], ["BALANCED", "توازن سيولة"],
+      ["AI ANALYST", "المحلل المؤسسي"], ["VERDICT", "الحكم"],
+      ["RANGE", "تذبذب عرضي"], ["BULLISH", "صعودي"], ["BEARISH", "هبوطي"], ["BULL", "صاعد"], ["BEAR", "هابط"],
+      ["CLEAR TODAY", "لا توجد أخبار مؤثرة"], ["USD WEAK", "ضعف الدولار"], ["USD STRONG", "قوة الدولار"],
+      ["ABOVE", "أعلى"], ["BELOW", "أسفل"], ["NEW YORK", "نيويورك"], ["LONDON", "لندن"], ["ASIA", "آسيا"],
+      ["NEXT IN", "خلال"], ["ACTIVE", "نشطة"], ["ENTRY", "الدخول"], ["LIMIT", "معلق"], ["SL", "الوقف"],
+      ["TP1", "هدف 1"], ["TP2", "هدف 2"], ["LOT", "اللوت"], ["WHY", "السبب"]
     ];
 
     function tr(txt) {
@@ -270,148 +272,315 @@
       }
       return res;
     }
-    function applyLang() {
-      const htmlEl = document.getElementById("mainHtml");
-      const isAr = curLang === "ar";
-      htmlEl.setAttribute("dir", isAr ? "rtl" : "ltr");
-      htmlEl.setAttribute("lang", curLang);
-      document.getElementById("langBtn").innerText = i18n[curLang].btn;
 
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (i18n[curLang][key]) el.innerText = i18n[curLang][key];
-      });
-
-      const align = isAr ? "right" : "left";
-      document.querySelectorAll(".pill, .full-pill, .verdict-title, .verdict-sub, .z-hdr-buy, .z-hdr-sell, .z-line, .z-why-buy, .z-why-sell").forEach(el => {
-        el.style.direction = isAr ? "rtl" : "ltr";
-        el.style.textAlign = align;
-      });
-
-      if (latestData) updateUI(latestData);
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.innerText = msg; t.style.display = "block";
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
-    function toggleLang() {
-      curLang = curLang === "en" ? "ar" : "en";
-      localStorage.setItem("asouli_lang", curLang);
-      applyLang();
-    }
-
-    function cleanLbl(txt) {
-      if (!txt) return "---";
-      return txt.includes(":") ? txt.split(":").slice(1).join(":").trim() : txt.trim();
-    }
-
-    function colorBySign(el, origText, displayText, reverse = false) {
-      if (!el || !origText) return;
-      el.innerText = displayText;
-      const isPos = origText.includes("+") || origText.includes("ABOVE") || origText.includes("BUY") || origText.includes("▼");
-      const isNeg = origText.includes("-") || origText.includes("BELOW") || origText.includes("SELL") || origText.includes("▲");
-      if (!reverse) {
-        el.style.color = isPos ? "#00ff00" : (isNeg ? "#ff6347" : "#ffd700");
-      } else {
-        el.style.color = origText.includes("-") ? "#00ff00" : (origText.includes("+") ? "#ff6347" : "#ffd700");
+    function copyVal(val) {
+      if (!val || val === "---") return;
+      navigator.clipboard.writeText(val);
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
       }
+      showToast((curLang === "ar" ? "تم النسخ: " : "COPIED: ") + val);
     }
 
-    function selectTF(tf, btn) {
-      currentTF = tf;
-      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderTF();
+    function extractNum(str) {
+      if (!str || str === "---") return null;
+      const m = str.match(/(\d{3,5}\.\d+)/);
+      return m ? parseFloat(m[1]) : null;
     }
 
+    function buildConfluenceMap(data) {
+      if (!data || !data.timeframes) return [];
+      const pool = [];
+      TFS.forEach(tf => {
+        const d = data.timeframes[tf];
+        if (!d) return;
+        const fields = [
+          ["SHVN3", d.shvn3], ["SHVN2", d.shvn2], ["SHVN1", d.shvn1], ["POC", d.poc || d.vp_hl],
+          ["BHVN1", d.bhvn1], ["BHVN2", d.bhvn2], ["BHVN3", d.bhvn3], ["VAH", d.vp_vah], ["VAL", d.vp_val],
+          ["FIB-HI", d.fib_hi], ["FIB-618", d.fib_618], ["FIB-LO", d.fib_lo],
+          ["FLIP", d.pw_flip], ["RES1", d.pw_res1], ["RES2", d.pw_res2], ["SUP1", d.pw_sup1], ["SUP2", d.pw_sup2], ["LVN", d.lvn]
+        ];
+        fields.forEach(([tag, raw]) => {
+          const num = extractNum(raw);
+          if (num !== null && num > 0) pool.push({ tf, tag, num });
+        });
+      });
+      return pool;
+    }
+
+    function getConfluenceBadge(num, pool) {
+      if (num === null || num <= 0 || !pool.length) return "";
+      const matchedTFs = new Set();
+      const details = [];
+      pool.forEach(item => {
+        if (Math.abs(item.num - num) <= 1.25) {
+          matchedTFs.add(item.tf);
+          details.push(item.tf + " " + item.tag + " (" + item.num.toFixed(2) + ")");
+        }
+      });
+      const count = matchedTFs.size;
+      if (count < 2) return "";
+      const cls = count >= 3 ? "x-tag x3" : "x-tag";
+      const tip = details.slice(0, 5).join(" | ");
+      return "<span class='" + cls + "' onclick=\"event.stopPropagation(); showToast('" + tip + "')\">×" + count + "</span>";
+    }
     function renderTF() {
       if (!latestData || !latestData.timeframes || !latestData.timeframes[currentTF]) return;
       const d = latestData.timeframes[currentTF];
+      const pool = buildConfluenceMap(latestData);
+      const livePx = extractNum(latestData.price);
+
       document.getElementById("tfCardTitle").innerText = (d.timer || currentTF) + " | " + i18n[curLang].liqWord;
-      
       const dltEl = document.getElementById("tfCardDlt");
-      const origDlt = d.card_dlt || "DLT: ---";
-      dltEl.innerText = tr(origDlt);
-      dltEl.style.color = origDlt.includes("+") ? "#00ff00" : (origDlt.includes("-") ? "#ff6347" : "#ffd700");
+      dltEl.innerText = tr(d.card_dlt || "DLT: ---");
+      dltEl.className = (d.card_dlt || "").includes("+") ? "c-grn" : ((d.card_dlt || "").includes("-") ? "c-red" : "c-gld");
 
-      document.getElementById("tfShvn3").innerText = tr(cleanLbl(d.shvn3));
-      document.getElementById("tfShvn2").innerText = tr(cleanLbl(d.shvn2));
-      document.getElementById("tfShvn1").innerText = tr(cleanLbl(d.shvn1));
-      document.getElementById("tfPoc").innerText   = tr(cleanLbl(d.poc || d.vp_hl));
-      document.getElementById("tfBhvn1").innerText = tr(cleanLbl(d.bhvn1));
-      document.getElementById("tfBhvn2").innerText = tr(cleanLbl(d.bhvn2));
-      document.getElementById("tfBhvn3").innerText = tr(cleanLbl(d.bhvn3));
-      document.getElementById("tfLvn").innerText   = tr(cleanLbl(d.lvn));
+      const hasFlowData = d.bs_pct && d.bs_pct !== "---" && d.vol_x && d.vol_x !== "---";
+      const buyPct = parseInt(d.bs_pct);
+      const volNum = parseFloat((d.vol_x || "").replace(/[^0-9.]/g, ""));
+      const liqBar = document.getElementById("enLiqBar");
+      const dltBar = document.getElementById("enDltBar");
+      const synEl = document.getElementById("enSynLbl");
 
-      const fvgRow = document.getElementById("fvgRow");
+      if (hasFlowData && !isNaN(buyPct) && !isNaN(volNum)) {
+        const liqPower = Math.min(100, Math.max(10, Math.round((buyPct * 0.6) + (volNum * 20))));
+        const isBullDlt = (d.card_dlt || "").includes("+") || buyPct >= 50;
+        const dltPower = Math.min(100, Math.max(10, Math.abs(buyPct - 50) * 3 + 35));
+
+        liqBar.style.width = liqPower + "%";
+        liqBar.style.background = buyPct >= 50 ? "#00e676" : "#ff5252";
+        dltBar.style.width = dltPower + "%";
+        dltBar.style.background = isBullDlt ? "#00e676" : "#ff5252";
+
+        document.getElementById("enLiqLbl").innerText = "LIQ " + liqPower + "% (" + d.vol_x + ")";
+        document.getElementById("enLiqLbl").className = buyPct >= 50 ? "c-grn" : "c-red";
+        document.getElementById("enDltLbl").innerText = "DLT " + d.bs_pct;
+        document.getElementById("enDltLbl").className = isBullDlt ? "c-grn" : "c-red";
+
+        const aligned = (buyPct >= 50 && isBullDlt) || (buyPct < 50 && !isBullDlt);
+        synEl.innerText = aligned ? (curLang === "ar" ? "توافق طاقة" : "SYNERGY ALIGN") : (curLang === "ar" ? "امتصاص سيولة" : "ABSORPTION");
+        synEl.className = aligned ? "c-grn" : "c-gld";
+      } else {
+        liqBar.style.width = "0%";
+        dltBar.style.width = "0%";
+        document.getElementById("enLiqLbl").innerText = "LIQ: ---";
+        document.getElementById("enLiqLbl").className = "c-slv";
+        document.getElementById("enDltLbl").innerText = "DLT: ---";
+        document.getElementById("enDltLbl").className = "c-slv";
+        synEl.innerText = curLang === "ar" ? "بانتظار السيولة" : "NO FEED";
+        synEl.className = "c-slv";
+      }
+
+      const rows = [
+        { lbl: "SELL HVN 3", raw: d.shvn3, col: "#ff5252", w: 65, dw: 55, poc: false },
+        { lbl: "SELL HVN 2", raw: d.shvn2, col: "#ff5252", w: 78, dw: 70, poc: false },
+        { lbl: "SELL HVN 1", raw: d.shvn1, col: "#ff5252", w: 92, dw: 85, poc: false },
+        { lbl: "MAIN POC",   raw: d.poc || d.vp_hl, col: "#ffd700", w: 100, dw: 100, poc: true },
+        { lbl: "BUY HVN 1",  raw: d.bhvn1, col: "#00e676", w: 92, dw: 85, poc: false },
+        { lbl: "BUY HVN 2",  raw: d.bhvn2, col: "#00e676", w: 78, dw: 70, poc: false },
+        { lbl: "BUY HVN 3",  raw: d.bhvn3, col: "#00e676", w: 65, dw: 55, poc: false }
+      ];
+
+      const isBullDlt = (d.card_dlt || "").includes("+") || (!isNaN(buyPct) && buyPct >= 50);
+      let html = "";
+      rows.forEach(r => {
+        const num = extractNum(r.raw);
+        const hasPrice = (num !== null && num > 0);
+        const pxStr = hasPrice ? num.toFixed(2) : "---";
+        const dist = (hasPrice && livePx) ? ((num - livePx) >= 0 ? "+" + (num - livePx).toFixed(1) + "p" : (num - livePx).toFixed(1) + "p") : "";
+        const badge = hasPrice ? getConfluenceBadge(num, pool) : "";
+        const cls = r.poc ? "lad-row poc-row" : "lad-row";
+        const dltCol = isBullDlt ? "#00e676" : "#ff5252";
+        const lblCol = hasPrice ? r.col : "#475569";
+
+        html += "<div class='" + cls + "' " + (hasPrice ? "onclick=\"copyVal('" + pxStr + "')\"" : "") + ">";
+        html += "<div class='lad-top'><span style='color:" + lblCol + "'>" + r.lbl + "</span>";
+        html += "<span><strong style='color:" + lblCol + "'>" + pxStr + "</strong>" + badge + " <span class='c-slv' style='font-size:9.5px'>" + dist + "</span></span></div>";
+        if (hasPrice && hasFlowData) {
+          html += "<div class='lad-bars'><div class='lad-b1' style='width:" + r.w + "%; background:" + r.col + "'></div>";
+          html += "<div class='lad-b2' style='width:" + r.dw + "%; background:" + dltCol + "'></div></div>";
+        }
+        html += "</div>";
+      });
+      document.getElementById("ladderWrap").innerHTML = html;
+
+      const lvnNum = extractNum(d.lvn);
+      document.getElementById("tfLvn").innerHTML = (lvnNum ? lvnNum.toFixed(2) : (d.lvn || "---")) + getConfluenceBadge(lvnNum, pool);
       const fvgEl = document.getElementById("tfFvg");
       const fvgTxt = d.fvg || "---";
-      fvgEl.innerText = tr(cleanLbl(fvgTxt));
-      const fvgCol = fvgTxt.includes("BUY") ? "#00ff00" : (fvgTxt.includes("SELL") ? "#ff6347" : "#00ffff");
-      fvgRow.style.color = fvgCol;
+      fvgEl.innerText = tr(fvgTxt);
+      fvgEl.className = "kv-val " + (fvgTxt.includes("BUY") ? "c-grn" : (fvgTxt.includes("SELL") ? "c-red" : "c-cyn"));
 
-      document.getElementById("tfFlip").innerText = tr(d.pw_flip || "---");
-      document.getElementById("tfSup").innerText  = (d.pw_sup1 || "-") + " / " + (d.pw_sup2 || "-");
-      document.getElementById("tfRes").innerText  = (d.pw_res1 || "-") + " / " + (d.pw_res2 || "-");
-      document.getElementById("tfVa").innerText   = (d.vp_vah || "-") + " / " + (d.vp_val || "-");
-      
-      const flowEl = document.getElementById("tfFlow");
-      flowEl.innerText = (d.bs_pct || "-") + " (" + (d.vol_x || "-") + ")";
-      const buyPct = parseInt(d.bs_pct) || 50;
-      flowEl.style.color = buyPct >= 52 ? "#00ff00" : (buyPct <= 48 ? "#ff6347" : "#c0c0c0");
+      const setValWithBadge = (elId, raw) => {
+        const n = extractNum(raw);
+        document.getElementById(elId).innerHTML = (n ? n.toFixed(2) : (raw || "---")) + getConfluenceBadge(n, pool);
+      };
+      setValWithBadge("vaH", d.vp_vah); setValWithBadge("vaPoc", d.poc || d.vp_hl); setValWithBadge("vaL", d.vp_val);
+      setValWithBadge("fibHi", d.fib_hi); setValWithBadge("fib618", d.fib_618); setValWithBadge("fibLo", d.fib_lo);
 
-      document.getElementById("tfFib").innerText  = (d.fib_hi || "-") + " | " + (d.fib_618 || "-") + " | " + (d.fib_lo || "-");
-      document.getElementById("tfObvA").innerText = (d.obv_gold || "-") + " | A+: " + (d.a_plus || "-");
+      const r1 = extractNum(d.pw_res1), r2 = extractNum(d.pw_res2);
+      document.getElementById("tfRes").innerHTML = (r1 ? r1.toFixed(2) : "-") + getConfluenceBadge(r1, pool) + " / " + (r2 ? r2.toFixed(2) : "-") + getConfluenceBadge(r2, pool);
+      const s1 = extractNum(d.pw_sup1), s2 = extractNum(d.pw_sup2);
+      document.getElementById("tfSup").innerHTML = (s1 ? s1.toFixed(2) : "-") + getConfluenceBadge(s1, pool) + " / " + (s2 ? s2.toFixed(2) : "-") + getConfluenceBadge(s2, pool);
+
+      setValWithBadge("tfFlip", d.pw_flip);
+      document.getElementById("tfObv").innerText = (d.obv_gold || "-") + " | " + (d.bs_pct || "-") + " (" + (d.vol_x || "-") + ")";
+      document.getElementById("tfAplus").innerText = "A+: " + (d.a_plus || "---");
+    }
+    function open6H() {
+      const m = document.getElementById("modal6H");
+      m.style.display = "flex";
+      const q = latestData && latestData.liq_6h ? latestData.liq_6h : {};
+      const stEl = document.getElementById("m6Stat");
+      const stTxt = q.status || "---";
+      stEl.innerText = tr(stTxt);
+      stEl.className = "kv-val " + (stTxt.includes("BUY") ? "c-grn" : (stTxt.includes("SELL") ? "c-red" : "c-gld"));
+
+      document.getElementById("m6Poc").innerHTML = (q.poc || "---") + " <button class='cp-btn' onclick=\"copyVal('" + (q.poc || "") + "')\">COPY</button>";
+      document.getElementById("m6Buy").innerHTML = (q.buy_wall || "---") + " <button class='cp-btn' onclick=\"copyVal('" + (q.buy_wall || "") + "')\">COPY</button>";
+      document.getElementById("m6Sell").innerHTML = (q.sell_wall || "---") + " <button class='cp-btn' onclick=\"copyVal('" + (q.sell_wall || "") + "')\">COPY</button>";
+
+      const dltEl = document.getElementById("m6Dlt");
+      const nd = q.net_delta || "0";
+      dltEl.innerText = nd + " (" + (q.buy_pct || "50%") + ")";
+      dltEl.className = "kv-val " + (nd.startsWith("+") ? "c-grn" : (nd.startsWith("-") ? "c-red" : "c-gld"));
+      document.getElementById("m6Next").innerText = q.next_in || "---";
+    }
+
+    function close6H() {
+      document.getElementById("modal6H").style.display = "none";
     }
 
     function updateUI(data) {
-      const brandPrefix = curLang === "ar" ? "تيرمينال عسولي V26 | " : "ASOULI V26 | ";
-      document.getElementById("symTitle").innerText = brandPrefix + (data.symbol || "GOLD");
-      const liveWord = curLang === "ar" ? "● مباشر " : "● LIVE ";
-      document.getElementById("updTime").innerText  = liveWord + (data.updated_at ? data.updated_at.split(" ")[1] : "");
-      document.getElementById("pxBox").innerText    = tr(data.price || "PX: ---");
+      const livePx = extractNum(data.price);
+      document.getElementById("symTitle").innerText = (curLang === "ar" ? "تيرمينال عسولي | " : "ASOULI QUANT DESK | ") + (data.symbol || "XAUUSD");
+      document.getElementById("updTime").innerText = (curLang === "ar" ? "مباشر " : "LIVE ") + (data.updated_at ? data.updated_at.split(" ")[1] : "");
+      document.getElementById("pxBox").innerText = livePx ? livePx.toFixed(2) : (data.price || "---");
 
-      colorBySign(document.getElementById("dxyBox"), data.dxy || "", tr(data.dxy || "USD: ---"), true);
-      colorBySign(document.getElementById("vwapBox"), data.vwap || "", tr(data.vwap || "VWAP: ---"), false);
+      const curD = data.timeframes ? data.timeframes[currentTF] : null;
+      const pocNum = curD ? extractNum(curD.poc || curD.vp_hl) : null;
+      if (livePx && pocNum) {
+        const diff = (pocNum - livePx).toFixed(1);
+        document.getElementById("magBox").innerText = "POC " + pocNum.toFixed(2) + " (" + (diff >= 0 ? "+" + diff : diff) + "p)";
+      } else {
+        document.getElementById("magBox").innerText = "MAGNET: ---";
+      }
 
-      const dopenEl = document.getElementById("dopenBox");
-      dopenEl.innerText = tr(data.dopen || "D-OPN: ---");
-      dopenEl.style.color = "#00ffff";
+      const vwapNum = extractNum(data.vwap);
+      const vwapEl = document.getElementById("vwapBox");
+      vwapEl.innerText = tr(data.vwap || "---");
+      if (livePx && vwapNum) vwapEl.className = livePx >= vwapNum ? "c-grn" : "c-red";
+      else vwapEl.className = (data.vwap || "").includes("ABOVE") ? "c-grn" : ((data.vwap || "").includes("BELOW") ? "c-red" : "c-slv");
 
-      const deltaEl = document.getElementById("deltaBox");
-      const deltaTxt = data.delta || "DELTA: ---";
-      deltaEl.innerText = tr(deltaTxt);
-      deltaEl.style.color = (deltaTxt.includes("SELL") || deltaTxt.includes("BEAR")) ? "#ff6347" : "#00ff00";
+      const dopnNum = extractNum(data.dopen);
+      const dopnEl = document.getElementById("dopenBox");
+      dopnEl.innerText = tr(data.dopen || "---");
+      if (livePx && dopnNum) dopnEl.className = livePx >= dopnNum ? "c-grn" : "c-red";
+      else dopnEl.className = (data.today_stat || "").includes("+") ? "c-grn" : ((data.today_stat || "").includes("-") ? "c-red" : "c-slv");
+
+      const dxyEl = document.getElementById("dxyBox");
+      dxyEl.innerText = tr(data.dxy || "---");
+      dxyEl.className = (data.dxy || "").includes("-") ? "c-grn" : ((data.dxy || "").includes("+") ? "c-red" : "c-slv");
 
       const newsEl = document.getElementById("newsBox");
-      const newsTxt = data.news || "NEWS: ---";
-      newsEl.innerText = tr(newsTxt);
-      newsEl.style.color = newsTxt.includes("CLEAR") ? "#98fb98" : "#ffd700";
+      newsEl.innerText = tr(data.news || "---");
+      newsEl.className = (data.news || "").includes("CLEAR") ? "c-grn" : "c-gld";
 
       if (data.sessions && data.sessions.length >= 3) {
         for (let i = 0; i < 3; i++) {
-          document.getElementById("s" + i + "Ti").innerText  = tr(data.sessions[i].title || "---");
-          document.getElementById("s" + i + "Val").innerText = tr(data.sessions[i].range || "---");
+          const ti = data.sessions[i].title || "---";
+          const rng = data.sessions[i].range || "---";
+          const tiEl = document.getElementById("s" + i + "Ti");
+          const boxEl = document.getElementById("s" + i + "Box");
+          tiEl.innerText = tr(ti);
+          document.getElementById("s" + i + "Val").innerText = tr(rng);
+          const isNeg = ti.includes("-") || rng.includes("-");
+          const isPos = ti.includes("+") || rng.includes("+") || ti.includes("ACTIVE");
+          tiEl.className = "sess-ti " + (isNeg ? "c-red" : (isPos ? "c-grn" : "c-cyn"));
+          boxEl.style.borderColor = isNeg ? "rgba(255,82,82,0.45)" : (isPos ? "rgba(0,230,118,0.45)" : "#202d42");
         }
+      }
+
+      if (data.timeframes) {
+        TFS.forEach(tf => {
+          const td = data.timeframes[tf];
+          const sub = document.getElementById("tab_" + tf);
+          if (!td || !sub) return;
+          const ap = (td.a_plus || "").toUpperCase();
+          const bp = parseInt(td.bs_pct);
+          if (ap.includes("A+") && !ap.includes("NO") && !ap.includes("WAIT") && !ap.includes("---")) {
+            sub.innerText = "A+"; sub.style.color = "#06090f";
+          } else if (!isNaN(bp)) {
+            sub.innerText = bp >= 52 ? "BUY" : (bp <= 48 ? "SELL" : "NEUT");
+          } else {
+            sub.innerText = "---";
+          }
+        });
       }
 
       if (data.analyst) {
         const vEl = document.getElementById("verdictTxt");
         const vTxt = data.analyst.verdict || "AI ANALYST";
         vEl.innerText = tr(vTxt);
-        const vColor = (vTxt.includes("BEAR") || vTxt.includes("SELL")) ? "#ff6347" : "#00ff00";
-        vEl.style.color = vColor;
-        document.getElementById("verdictBox").style.borderColor = vColor;
-
+        const vCol = (vTxt.includes("BEAR") || vTxt.includes("SELL")) ? "#ff5252" : ((vTxt.includes("BULL") || vTxt.includes("BUY")) ? "#00e676" : "#ffd700");
+        vEl.style.color = vCol;
+        document.getElementById("verdictBox").style.borderColor = vCol;
         document.getElementById("verdictSub").innerText = tr((data.analyst.details || "") + " | " + (data.today_stat || ""));
-        document.getElementById("buyHdr").innerText     = tr(data.analyst.buy_hdr || "▲ BEST BUY ZONE");
-        document.getElementById("buyL1").innerText      = tr(data.analyst.buy_l1 || "---");
-        document.getElementById("buyL2").innerText      = tr(data.analyst.buy_l2 || "---");
-        document.getElementById("buyWhy").innerText     = tr(data.analyst.buy_why || "---");
-        document.getElementById("sellHdr").innerText    = tr(data.analyst.sell_hdr || "▼ BEST SELL ZONE");
-        document.getElementById("sellL1").innerText     = tr(data.analyst.sell_l1 || "---");
-        document.getElementById("sellL2").innerText     = tr(data.analyst.sell_l2 || "---");
-        document.getElementById("sellWhy").innerText    = tr(data.analyst.sell_why || "---");
+
+        if (soundOn && lastVerdict && lastVerdict !== vTxt && "speechSynthesis" in window) {
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(vTxt));
+        }
+        lastVerdict = vTxt;
+
+        const fmtTicket = (line) => {
+          const n = extractNum(line);
+          return tr(line || "---") + (n ? "<button class='cp-btn' onclick=\"copyVal('" + n.toFixed(2) + "')\">COPY</button>" : "");
+        };
+
+        document.getElementById("buyHdr").innerText = tr(data.analyst.buy_hdr || "BUY ZONE");
+        document.getElementById("buyL1").innerHTML = fmtTicket(data.analyst.buy_l1);
+        document.getElementById("buyL2").innerHTML = fmtTicket(data.analyst.buy_l2);
+        document.getElementById("buyWhy").innerText = tr(data.analyst.buy_why || "---");
+        document.getElementById("sellHdr").innerText = tr(data.analyst.sell_hdr || "SELL ZONE");
+        document.getElementById("sellL1").innerHTML = fmtTicket(data.analyst.sell_l1);
+        document.getElementById("sellL2").innerHTML = fmtTicket(data.analyst.sell_l2);
+        document.getElementById("sellWhy").innerText = tr(data.analyst.sell_why || "---");
+        calcLot();
       }
       renderTF();
     }
+
+    function calcLot() {
+      const bal = parseFloat(document.getElementById("calcBal").value) || 1000;
+      const risk = parseFloat(document.getElementById("calcRisk").value) || 1;
+      const riskUsd = bal * (risk / 100);
+      let slPts = 5.0;
+      if (latestData && latestData.analyst) {
+        const e = extractNum(latestData.analyst.buy_l1);
+        const s = extractNum(latestData.analyst.buy_l2);
+        if (e && s && Math.abs(e - s) > 0.5) slPts = Math.abs(e - s);
+      }
+      const lot = Math.max(0.01, (riskUsd / (slPts * 100))).toFixed(2);
+      document.getElementById("calcOut").innerHTML = "LOT: " + lot + " <button class='cp-btn' onclick=\"copyVal('" + lot + "')\">COPY</button>";
+    }
+
+    function selectTF(tf, btn) { currentTF = tf; document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderTF(); }
+    function toggleSound() { soundOn = !soundOn; document.getElementById("sndBtn").classList.toggle("on", soundOn); showToast(soundOn ? "VOICE ON" : "VOICE OFF"); }
+    function toggleZen() { document.body.classList.toggle("zen-mode"); document.getElementById("zenBtn").classList.toggle("on"); }
+    function applyLang() {
+      document.getElementById("mainHtml").setAttribute("lang", curLang);
+      document.getElementById("langBtn").innerText = i18n[curLang].btn;
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (i18n[curLang][k]) el.innerText = i18n[curLang][k]; });
+      if (latestData) updateUI(latestData);
+    }
+    function toggleLang() { curLang = curLang === "en" ? "ar" : "en"; localStorage.setItem("asouli_lang", curLang); applyLang(); }
 
     async function fetchLiveData() {
       try {
@@ -420,9 +589,7 @@
         if (!data) return;
         latestData = data;
         updateUI(data);
-      } catch (e) {
-        document.getElementById("updTime").innerText = curLang === "ar" ? "إعادة المحاولة..." : "RETRYING...";
-      }
+      } catch (e) { document.getElementById("updTime").innerText = "RETRYING..."; }
     }
 
     applyLang();
