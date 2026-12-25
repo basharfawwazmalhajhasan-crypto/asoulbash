@@ -676,7 +676,9 @@ fetchNewsFeeds();
         const newsRes = await fetch(apiBase + encodeURIComponent(enFeed));
         const newsData = await newsRes.json();
         const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|rate|inflation|dollar|economy|trade)/i;
-        const allTitles = (newsData.items || []).map(item => (item.title || "").trim()).filter(Boolean);
+                const blockList = /(uae|emirates|emirati|dubai|abu dhabi|الإمارات|الامارات|إماراتي|اماراتي|إماراتية|اماراتية|دبي|أبوظبي|ابوظبي)/i;
+        const allTitles = (newsData.items || []).map(item => (item.title || "").trim()).filter(t => t && !blockList.test(t));
+;
 
         const matched = allTitles.filter(t => kw.test(t));
         const others = allTitles.filter(t => !kw.test(t));
@@ -693,7 +695,9 @@ fetchNewsFeeds();
               joined = trJson[0].map(x => x[0]).join("");
             } catch (e) {}
           }
-          brkEl.innerText = joined;
+                  if (blockList.test(joined)) { joined = ""; }
+
+  brkEl.innerText = joined;
           brkEl.className = /(tariff|war|emergency|رسوم|حرب|طارئ)/i.test(joined) ? "nt-marquee c-red" : "nt-marquee c-gld";
         }
       } catch (e) {}
