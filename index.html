@@ -27,11 +27,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html, body { background-color: var(--bg) !important; color: var(--white) !important; padding: 7px; padding-bottom: 24px; font-variant-numeric: tabular-nums; }
     .top-bar { background: var(--header); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { color: var(--gold); font-weight: 900; font-size: 12px; letter-spacing: 0.4px; }
-    .sub-live { font-size: 10px; font-weight: 700; color: var(--silver); margin-top: 1px; }
-    .top-btns { display: flex; gap: 4px; align-items: center; }
-    .mini-btn { background: rgba(255,255,255,0.05); color: var(--silver); border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
-    .mini-btn.on { color: var(--gold); border-color: var(--gold); background: rgba(255,215,0,0.1); }
+    .brand { color: var(--gold); font-weight: 900; font-size: 11.5px; letter-spacing: 0.3px; }
+    .sub-live { font-size: 9.5px; font-weight: 700; color: var(--silver); margin-top: 1px; }
+    .top-btns { display: flex; gap: 3px; align-items: center; }
+    .mini-btn { background: rgba(255,255,255,0.05); color: var(--silver); border: 1px solid var(--border); padding: 3px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 800; cursor: pointer; }
+    .mini-btn.on { color: var(--gold); border-color: var(--gold); background: rgba(255,215,0,0.12); }
+    .mini-btn.liq6 { color: var(--aqua); border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.1); }
     .hero-strip { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .hero-px { font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: -0.4px; }
     .hero-mag { font-size: 10.5px; font-weight: 800; color: var(--gold); text-align: right; }
@@ -83,7 +84,11 @@
     .cp-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--aqua); font-size: 9px; padding: 1px 5px; border-radius: 4px; cursor: pointer; margin-left: 4px; }
     .calc-bar { display: flex; justify-content: space-between; align-items: center; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 10.5px; font-weight: 800; }
     .calc-in { width: 52px; background: #06090f; border: 1px solid var(--border); color: var(--gold); font-weight: 800; font-size: 10.5px; padding: 2px 4px; border-radius: 4px; text-align: center; }
-    .toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #06090f; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; display: none; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; justify-content: center; align-items: center; padding: 14px; z-index: 990; }
+    .modal-card { background: var(--panel); border: 1.5px solid var(--aqua); border-radius: 12px; padding: 12px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 7px; margin-bottom: 8px; font-size: 12px; font-weight: 900; color: var(--aqua); }
+    .close-btn { background: rgba(255,82,82,0.15); color: var(--tomato); border: 1px solid var(--tomato); padding: 2px 8px; border-radius: 5px; font-size: 10px; font-weight: 900; cursor: pointer; }
+    .toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #06090f; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; display: none; z-index: 999; }
     .zen-hide { display: block; }
     body.zen-mode .zen-hide { display: none !important; }
     .c-grn { color: var(--lime) !important; } .c-red { color: var(--tomato) !important; } .c-gld { color: var(--gold) !important; } .c-cyn { color: var(--aqua) !important; } .c-slv { color: var(--silver) !important; }
@@ -96,9 +101,26 @@
       <div class="sub-live" id="updTime">CONNECTING...</div>
     </div>
     <div class="top-btns">
+      <button class="mini-btn on" onclick="open6H()">6H LIQ</button>
       <button class="mini-btn" id="sndBtn" onclick="toggleSound()">SND</button>
       <button class="mini-btn" id="zenBtn" onclick="toggleZen()">SNP</button>
       <button class="mini-btn on" id="langBtn" onclick="toggleLang()">عربي</button>
+    </div>
+  </div>
+
+  <!-- 6H Institutional Liquidity Digest Modal -->
+  <div id="modal6H" style="display:none; position:fixed; inset:0; background:rgba(6,9,15,0.88); z-index:998; padding:14px; align-items:center; justify-content:center;">
+    <div style="background:#0e1522; border:1.5px solid #ffd700; border-radius:12px; padding:12px; width:100%; max-width:420px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #202d42; padding-bottom:7px; margin-bottom:9px;">
+        <span style="color:#ffd700; font-weight:900; font-size:12px;" data-i18n="h6Title">6-HOUR LIQUIDITY CONCENTRATION</span>
+        <button class="mini-btn" onclick="close6H()">✕</button>
+      </div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Stat">CYCLE STATUS</span><span class="kv-val" id="m6Stat">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Poc">6H MAX VOL (POC)</span><span class="kv-val c-gld" id="m6Poc">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Buy">DOMINANT BUY WALL</span><span class="kv-val c-grn" id="m6Buy">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Sell">DOMINANT SELL WALL</span><span class="kv-val c-red" id="m6Sell">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Dlt">6H NET DELTA & FLOW</span><span class="kv-val" id="m6Dlt">---</span></div>
+      <div class="kv-row"><span class="kv-lbl" data-i18n="h6Next">CYCLE CLOSES IN</span><span class="kv-val c-cyn" id="m6Next">---</span></div>
     </div>
   </div>
 
@@ -211,14 +233,32 @@
     const TFS = ["M5", "M15", "H1", "H4", "D1"];
 
     const i18n = {
-      en: { btn: "عربي", vwap: "VWAP", dopn: "D-OPEN", dxy: "DXY", news: "NEWS", lvn: "LVN VOID", fvg: "FVG ZONE", valFibHdr: "VALUE AREA & FIBONACCI 3-TIER", fibHi: "FIB HIGH (SELL)", fib618: "FIB 0.618", fibLo: "FIB LOW (BUY)", res: "PW RES 1 / RES 2", sup: "PW SUP 1 / SUP 2", flip: "PW FLIP", obv: "OBV & FLOW", liqWord: "LIQUIDITY WALLS" },
-      ar: { btn: "EN", vwap: "ارتكاز VWAP", dopn: "افتتاح اليوم", dxy: "مؤشر الدولار", news: "الأخبار", lvn: "فراغ السيولة LVN", fvg: "منطقة الفجوة FVG", valFibHdr: "منطقة القيمة والفيبوناتشي الثلاثي", fibHi: "قمة الفيبو (بيع)", fib618: "النسبة الذهبية 0.618", fibLo: "قاع الفيبو (شراء)", res: "المقاومات RES 1 / 2", sup: "الدعوم SUP 1 / 2", flip: "نقطة الانعكاس FLIP", obv: "مؤشر OBV والتدفق", liqWord: "جدران السيولة" }
+      en: {
+        btn: "عربي", vwap: "VWAP", dopn: "D-OPEN", dxy: "DXY", news: "NEWS",
+        lvn: "LVN VOID", fvg: "FVG ZONE", valFibHdr: "VALUE AREA & FIBONACCI 3-TIER",
+        fibHi: "FIB HIGH (SELL)", fib618: "FIB 0.618", fibLo: "FIB LOW (BUY)",
+        res: "PW RES 1 / RES 2", sup: "PW SUP 1 / SUP 2", flip: "PW FLIP", obv: "OBV & FLOW",
+        liqWord: "LIQUIDITY WALLS", h6Title: "6-HOUR LIQUIDITY CONCENTRATION",
+        h6Stat: "CYCLE STATUS", h6Poc: "6H MAX VOL (POC)", h6Buy: "DOMINANT BUY WALL",
+        h6Sell: "DOMINANT SELL WALL", h6Dlt: "6H NET DELTA & FLOW", h6Next: "CYCLE CLOSES IN"
+      },
+      ar: {
+        btn: "EN", vwap: "ارتكاز VWAP", dopn: "افتتاح اليوم", dxy: "مؤشر الدولار", news: "الأخبار",
+        lvn: "فراغ السيولة LVN", fvg: "منطقة الفجوة FVG", valFibHdr: "منطقة القيمة والفيبوناتشي الثلاثي",
+        fibHi: "قمة الفيبو (بيع)", fib618: "النسبة الذهبية 0.618", fibLo: "قاع الفيبو (شراء)",
+        res: "المقاومات RES 1 / 2", sup: "الدعوم SUP 1 / 2", flip: "نقطة الانعكاس FLIP", obv: "مؤشر OBV والتدفق",
+        liqWord: "جدران السيولة", h6Title: "ملخص تركز السيولة (آخر 6 ساعات)",
+        h6Stat: "حالة الدورة", h6Poc: "أعلى نقطة فوليوم (6H POC)", h6Buy: "أقوى جدار شراء",
+        h6Sell: "أقوى جدار بيع", h6Dlt: "صافي الدلتا ونسبة السيولة", h6Next: "موعد إغلاق الدورة القادمة"
+      }
     };
 
     const dictAr = [
       ["BEST INSTITUTIONAL BUY ZONE", "أفضل منطقة شراء مؤسسية"], ["BEST INSTITUTIONAL SELL ZONE", "أفضل منطقة بيع مؤسسية"],
       ["FAVORED BY FLOW", "مدعومة بالتدفق"], ["BOUNCE / SUPPLY", "ارتداد / عرض"], ["DEMAND FLOOR", "أرضية طلب"],
-      ["TRADE EXTREMES ONLY", "التداول من الأطراف فقط"], ["AI ANALYST", "المحلل المؤسسي"], ["VERDICT", "الحكم"],
+      ["TRADE EXTREMES ONLY", "التداول من الأطراف فقط"], ["ACCUMULATION (BUY)", "تجميع شرائي مؤسسي"],
+      ["DISTRIBUTION (SELL)", "تصريف بيعي مؤسسي"], ["BALANCED", "توازن سيولة"],
+      ["AI ANALYST", "المحلل المؤسسي"], ["VERDICT", "الحكم"],
       ["RANGE", "تذبذب عرضي"], ["BULLISH", "صعودي"], ["BEARISH", "هبوطي"], ["BULL", "صاعد"], ["BEAR", "هابط"],
       ["CLEAR TODAY", "لا توجد أخبار مؤثرة"], ["USD WEAK", "ضعف الدولار"], ["USD STRONG", "قوة الدولار"],
       ["ABOVE", "أعلى"], ["BELOW", "أسفل"], ["NEW YORK", "نيويورك"], ["LONDON", "لندن"], ["ASIA", "آسيا"],
@@ -397,6 +437,30 @@
       document.getElementById("tfObv").innerText = (d.obv_gold || "-") + " | " + (d.bs_pct || "-") + " (" + (d.vol_x || "-") + ")";
       document.getElementById("tfAplus").innerText = "A+: " + (d.a_plus || "---");
     }
+    function open6H() {
+      const m = document.getElementById("modal6H");
+      m.style.display = "flex";
+      const q = latestData && latestData.liq_6h ? latestData.liq_6h : {};
+      const stEl = document.getElementById("m6Stat");
+      const stTxt = q.status || "---";
+      stEl.innerText = tr(stTxt);
+      stEl.className = "kv-val " + (stTxt.includes("BUY") ? "c-grn" : (stTxt.includes("SELL") ? "c-red" : "c-gld"));
+
+      document.getElementById("m6Poc").innerHTML = (q.poc || "---") + " <button class='cp-btn' onclick=\"copyVal('" + (q.poc || "") + "')\">COPY</button>";
+      document.getElementById("m6Buy").innerHTML = (q.buy_wall || "---") + " <button class='cp-btn' onclick=\"copyVal('" + (q.buy_wall || "") + "')\">COPY</button>";
+      document.getElementById("m6Sell").innerHTML = (q.sell_wall || "---") + " <button class='cp-btn' onclick=\"copyVal('" + (q.sell_wall || "") + "')\">COPY</button>";
+
+      const dltEl = document.getElementById("m6Dlt");
+      const nd = q.net_delta || "0";
+      dltEl.innerText = nd + " (" + (q.buy_pct || "50%") + ")";
+      dltEl.className = "kv-val " + (nd.startsWith("+") ? "c-grn" : (nd.startsWith("-") ? "c-red" : "c-gld"));
+      document.getElementById("m6Next").innerText = q.next_in || "---";
+    }
+
+    function close6H() {
+      document.getElementById("modal6H").style.display = "none";
+    }
+
     function updateUI(data) {
       const livePx = extractNum(data.price);
       document.getElementById("symTitle").innerText = (curLang === "ar" ? "تيرمينال عسولي | " : "ASOULI QUANT DESK | ") + (data.symbol || "XAUUSD");
