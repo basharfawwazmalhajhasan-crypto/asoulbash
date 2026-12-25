@@ -45,9 +45,9 @@
     .energy-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; }
     .energy-hdr { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; margin-bottom: 5px; }
     .bar-track { height: 5px; background: #1a2333; border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
-    .bar-fill-liq { height: 100%; background: var(--lime); width: 50%; transition: width 0.3s; }
+    .bar-fill-liq { height: 100%; background: var(--lime); width: 0%; transition: width 0.3s; }
     .bar-track-sm { height: 2.5px; background: #1a2333; border-radius: 2px; overflow: hidden; }
-    .bar-fill-dlt { height: 100%; background: var(--aqua); width: 50%; transition: width 0.3s; }
+    .bar-fill-dlt { height: 100%; background: var(--aqua); width: 0%; transition: width 0.3s; }
     .tf-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 6px; }
     .tf-btn { background: var(--panel-alt); border: 1px solid var(--border); color: var(--silver); padding: 6px 2px; border-radius: 7px; font-weight: 800; font-size: 11px; cursor: pointer; text-align: center; }
     .tf-btn.active { background: var(--gold); color: #06090f; border-color: var(--gold); }
@@ -122,9 +122,9 @@
 
   <div class="energy-card zen-hide">
     <div class="energy-hdr">
-      <span id="enLiqLbl" class="c-grn">LIQUIDITY: ---</span>
-      <span id="enSynLbl" class="c-gld">SYNERGY: ---</span>
-      <span id="enDltLbl" class="c-cyn">DELTA: ---</span>
+      <span id="enLiqLbl" class="c-slv">LIQ: ---</span>
+      <span id="enSynLbl" class="c-slv">NO FEED</span>
+      <span id="enDltLbl" class="c-slv">DLT: ---</span>
     </div>
     <div class="bar-track"><div class="bar-fill-liq" id="enLiqBar"></div></div>
     <div class="bar-track-sm"><div class="bar-fill-dlt" id="enDltBar"></div></div>
@@ -253,7 +253,7 @@
     }
 
     function extractNum(str) {
-      if (!str) return null;
+      if (!str || str === "---") return null;
       const m = str.match(/(\d{3,5}\.\d+)/);
       return m ? parseFloat(m[1]) : null;
     }
@@ -272,14 +272,14 @@
         ];
         fields.forEach(([tag, raw]) => {
           const num = extractNum(raw);
-          if (num) pool.push({ tf, tag, num });
+          if (num !== null && num > 0) pool.push({ tf, tag, num });
         });
       });
       return pool;
     }
 
     function getConfluenceBadge(num, pool) {
-      if (!num || !pool.length) return "";
+      if (num === null || num <= 0 || !pool.length) return "";
       const matchedTFs = new Set();
       const details = [];
       pool.forEach(item => {
@@ -305,26 +305,41 @@
       dltEl.innerText = tr(d.card_dlt || "DLT: ---");
       dltEl.className = (d.card_dlt || "").includes("+") ? "c-grn" : ((d.card_dlt || "").includes("-") ? "c-red" : "c-gld");
 
-      const buyPct = parseInt(d.bs_pct) || 50;
-      const volNum = parseFloat((d.vol_x || "1").replace(/[^0-9.]/g, "")) || 1.0;
-      const liqPower = Math.min(100, Math.max(15, Math.round((buyPct * 0.6) + (volNum * 20))));
-      const isBullDlt = (d.card_dlt || "").includes("+") || buyPct >= 50;
-      const dltPower = Math.min(100, Math.max(15, Math.abs(buyPct - 50) * 3 + 35));
-
+      const hasFlowData = d.bs_pct && d.bs_pct !== "---" && d.vol_x && d.vol_x !== "---";
+      const buyPct = parseInt(d.bs_pct);
+      const volNum = parseFloat((d.vol_x || "").replace(/[^0-9.]/g, ""));
       const liqBar = document.getElementById("enLiqBar");
-      liqBar.style.width = liqPower + "%";
-      liqBar.style.background = buyPct >= 50 ? "#00e676" : "#ff5252";
-
       const dltBar = document.getElementById("enDltBar");
-      dltBar.style.width = dltPower + "%";
-      dltBar.style.background = isBullDlt ? "#00e676" : "#ff5252";
-
-      document.getElementById("enLiqLbl").innerText = "LIQ " + liqPower + "% (" + (d.vol_x || "1.0x") + ")";
-      document.getElementById("enDltLbl").innerText = "DLT " + (d.bs_pct || "50%");
-      const aligned = (buyPct >= 50 && isBullDlt) || (buyPct < 50 && !isBullDlt);
       const synEl = document.getElementById("enSynLbl");
-      synEl.innerText = aligned ? (curLang === "ar" ? "توافق طاقة" : "SYNERGY ALIGN") : (curLang === "ar" ? "امتصاص سيولة" : "ABSORPTION");
-      synEl.className = aligned ? "c-grn" : "c-gld";
+
+      if (hasFlowData && !isNaN(buyPct) && !isNaN(volNum)) {
+        const liqPower = Math.min(100, Math.max(10, Math.round((buyPct * 0.6) + (volNum * 20))));
+        const isBullDlt = (d.card_dlt || "").includes("+") || buyPct >= 50;
+        const dltPower = Math.min(100, Math.max(10, Math.abs(buyPct - 50) * 3 + 35));
+
+        liqBar.style.width = liqPower + "%";
+        liqBar.style.background = buyPct >= 50 ? "#00e676" : "#ff5252";
+        dltBar.style.width = dltPower + "%";
+        dltBar.style.background = isBullDlt ? "#00e676" : "#ff5252";
+
+        document.getElementById("enLiqLbl").innerText = "LIQ " + liqPower + "% (" + d.vol_x + ")";
+        document.getElementById("enLiqLbl").className = buyPct >= 50 ? "c-grn" : "c-red";
+        document.getElementById("enDltLbl").innerText = "DLT " + d.bs_pct;
+        document.getElementById("enDltLbl").className = isBullDlt ? "c-grn" : "c-red";
+
+        const aligned = (buyPct >= 50 && isBullDlt) || (buyPct < 50 && !isBullDlt);
+        synEl.innerText = aligned ? (curLang === "ar" ? "توافق طاقة" : "SYNERGY ALIGN") : (curLang === "ar" ? "امتصاص سيولة" : "ABSORPTION");
+        synEl.className = aligned ? "c-grn" : "c-gld";
+      } else {
+        liqBar.style.width = "0%";
+        dltBar.style.width = "0%";
+        document.getElementById("enLiqLbl").innerText = "LIQ: ---";
+        document.getElementById("enLiqLbl").className = "c-slv";
+        document.getElementById("enDltLbl").innerText = "DLT: ---";
+        document.getElementById("enDltLbl").className = "c-slv";
+        synEl.innerText = curLang === "ar" ? "بانتظار السيولة" : "NO FEED";
+        synEl.className = "c-slv";
+      }
 
       const rows = [
         { lbl: "SELL HVN 3", raw: d.shvn3, col: "#ff5252", w: 65, dw: 55, poc: false },
@@ -336,19 +351,26 @@
         { lbl: "BUY HVN 3",  raw: d.bhvn3, col: "#00e676", w: 65, dw: 55, poc: false }
       ];
 
+      const isBullDlt = (d.card_dlt || "").includes("+") || (!isNaN(buyPct) && buyPct >= 50);
       let html = "";
       rows.forEach(r => {
         const num = extractNum(r.raw);
-        const pxStr = num ? num.toFixed(2) : "---";
-        const dist = (num && livePx) ? ((num - livePx) >= 0 ? "+" + (num - livePx).toFixed(1) + "p" : (num - livePx).toFixed(1) + "p") : "";
-        const badge = getConfluenceBadge(num, pool);
+        const hasPrice = (num !== null && num > 0);
+        const pxStr = hasPrice ? num.toFixed(2) : "---";
+        const dist = (hasPrice && livePx) ? ((num - livePx) >= 0 ? "+" + (num - livePx).toFixed(1) + "p" : (num - livePx).toFixed(1) + "p") : "";
+        const badge = hasPrice ? getConfluenceBadge(num, pool) : "";
         const cls = r.poc ? "lad-row poc-row" : "lad-row";
         const dltCol = isBullDlt ? "#00e676" : "#ff5252";
-        html += "<div class='" + cls + "' onclick=\"copyVal('" + pxStr + "')\">";
-        html += "<div class='lad-top'><span style='color:" + r.col + "'>" + r.lbl + "</span>";
-        html += "<span><strong style='color:" + r.col + "'>" + pxStr + "</strong>" + badge + " <span class='c-slv' style='font-size:9.5px'>" + dist + "</span></span></div>";
-        html += "<div class='lad-bars'><div class='lad-b1' style='width:" + r.w + "%; background:" + r.col + "'></div>";
-        html += "<div class='lad-b2' style='width:" + r.dw + "%; background:" + dltCol + "'></div></div></div>";
+        const lblCol = hasPrice ? r.col : "#475569";
+
+        html += "<div class='" + cls + "' " + (hasPrice ? "onclick=\"copyVal('" + pxStr + "')\"" : "") + ">";
+        html += "<div class='lad-top'><span style='color:" + lblCol + "'>" + r.lbl + "</span>";
+        html += "<span><strong style='color:" + lblCol + "'>" + pxStr + "</strong>" + badge + " <span class='c-slv' style='font-size:9.5px'>" + dist + "</span></span></div>";
+        if (hasPrice && hasFlowData) {
+          html += "<div class='lad-bars'><div class='lad-b1' style='width:" + r.w + "%; background:" + r.col + "'></div>";
+          html += "<div class='lad-b2' style='width:" + r.dw + "%; background:" + dltCol + "'></div></div>";
+        }
+        html += "</div>";
       });
       document.getElementById("ladderWrap").innerHTML = html;
 
@@ -386,23 +408,25 @@
       if (livePx && pocNum) {
         const diff = (pocNum - livePx).toFixed(1);
         document.getElementById("magBox").innerText = "POC " + pocNum.toFixed(2) + " (" + (diff >= 0 ? "+" + diff : diff) + "p)";
+      } else {
+        document.getElementById("magBox").innerText = "MAGNET: ---";
       }
 
       const vwapNum = extractNum(data.vwap);
       const vwapEl = document.getElementById("vwapBox");
       vwapEl.innerText = tr(data.vwap || "---");
       if (livePx && vwapNum) vwapEl.className = livePx >= vwapNum ? "c-grn" : "c-red";
-      else vwapEl.className = (data.vwap || "").includes("ABOVE") ? "c-grn" : "c-red";
+      else vwapEl.className = (data.vwap || "").includes("ABOVE") ? "c-grn" : ((data.vwap || "").includes("BELOW") ? "c-red" : "c-slv");
 
       const dopnNum = extractNum(data.dopen);
       const dopnEl = document.getElementById("dopenBox");
       dopnEl.innerText = tr(data.dopen || "---");
       if (livePx && dopnNum) dopnEl.className = livePx >= dopnNum ? "c-grn" : "c-red";
-      else dopnEl.className = (data.today_stat || "").includes("+") ? "c-grn" : "c-red";
+      else dopnEl.className = (data.today_stat || "").includes("+") ? "c-grn" : ((data.today_stat || "").includes("-") ? "c-red" : "c-slv");
 
       const dxyEl = document.getElementById("dxyBox");
       dxyEl.innerText = tr(data.dxy || "---");
-      dxyEl.className = (data.dxy || "").includes("-") ? "c-grn" : "c-red";
+      dxyEl.className = (data.dxy || "").includes("-") ? "c-grn" : ((data.dxy || "").includes("+") ? "c-red" : "c-slv");
 
       const newsEl = document.getElementById("newsBox");
       newsEl.innerText = tr(data.news || "---");
@@ -429,11 +453,13 @@
           const sub = document.getElementById("tab_" + tf);
           if (!td || !sub) return;
           const ap = (td.a_plus || "").toUpperCase();
-          const bp = parseInt(td.bs_pct) || 50;
+          const bp = parseInt(td.bs_pct);
           if (ap.includes("A+") && !ap.includes("NO") && !ap.includes("WAIT") && !ap.includes("---")) {
             sub.innerText = "A+"; sub.style.color = "#06090f";
-          } else {
+          } else if (!isNaN(bp)) {
             sub.innerText = bp >= 52 ? "BUY" : (bp <= 48 ? "SELL" : "NEUT");
+          } else {
+            sub.innerText = "---";
           }
         });
       }
@@ -442,7 +468,7 @@
         const vEl = document.getElementById("verdictTxt");
         const vTxt = data.analyst.verdict || "AI ANALYST";
         vEl.innerText = tr(vTxt);
-        const vCol = (vTxt.includes("BEAR") || vTxt.includes("SELL")) ? "#ff5252" : "#00e676";
+        const vCol = (vTxt.includes("BEAR") || vTxt.includes("SELL")) ? "#ff5252" : ((vTxt.includes("BULL") || vTxt.includes("BUY")) ? "#00e676" : "#ffd700");
         vEl.style.color = vCol;
         document.getElementById("verdictBox").style.borderColor = vCol;
         document.getElementById("verdictSub").innerText = tr((data.analyst.details || "") + " | " + (data.today_stat || ""));
