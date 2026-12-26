@@ -42,6 +42,8 @@
     .nt-marquee { display: inline-block; animation: scrollTxt 26s linear infinite; color: var(--white); }
     .nt-marquee:hover { animation-play-state: paused; }
     @keyframes scrollTxt { 0% { transform: translateX(60%); } 100% { transform: translateX(-100%); } }
+    [dir="rtl"] .nt-marquee { animation: scrollTxtAr 26s linear infinite; }
+    @keyframes scrollTxtAr { 0% { transform: translateX(-60%); } 100% { transform: translateX(100%); } }
 
     .hero-strip { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .hero-px { font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: -0.4px; }
@@ -711,9 +713,15 @@ fetchNewsFeeds();
     setInterval(fetchNewsFeeds, 60000);
 
     // نظام عداد المتواجدين الآن (Live Presence)
-    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-    const myId = tgUser ? ("u_" + tgUser.id) : ("guest_" + Math.floor(Math.random() * 99999));
-    const myName = tgUser ? (tgUser.first_name || "Trader") : "Guest";
+        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    let savedUid = localStorage.getItem("aq_device_uid");
+    if (!savedUid) {
+      savedUid = "dev_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 9999);
+      localStorage.setItem("aq_device_uid", savedUid);
+    }
+    const myId = tgUser ? ("tg_" + tgUser.id) : savedUid;
+    const myName = tgUser ? (tgUser.first_name || "Trader") : ("App_" + savedUid.slice(-4));
+
     const dbBase = "https://asouli-terminal-default-rtdb." + "europe-west1.firebasedatabase" + ".app/online";
 
     async function pingPresence() {
