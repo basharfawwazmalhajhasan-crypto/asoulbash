@@ -41,9 +41,11 @@
     .nt-brk { background: rgba(255, 215, 0, 0.15); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.4); }
     .nt-marquee { display: inline-block; animation: scrollTxt 26s linear infinite; color: var(--white); }
     .nt-marquee:hover { animation-play-state: paused; }
-    @keyframes scrollTxt { 0% { transform: translateX(60%); } 100% { transform: translateX(-100%); } }
-    [dir="rtl"] .nt-marquee { animation: scrollTxtAr 26s linear infinite; }
+        @keyframes scrollTxt { 0% { transform: translateX(60%); } 100% { transform: translateX(-100%); } }
+    body[style*="rtl"] .nt-marquee, [dir="rtl"] .nt-marquee { animation: scrollTxtAr 26s linear infinite; }
     @keyframes scrollTxtAr { 0% { transform: translateX(-60%); } 100% { transform: translateX(100%); } }
+    .nt-marquee:hover { animation-play-state: paused; }
+
 
     .hero-strip { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .hero-px { font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: -0.4px; }
