@@ -122,6 +122,7 @@
     <div class="top-btns">
       <button class="mini-btn on" onclick="open6H()">6H LIQ</button>
       <button class="mini-btn" id="sndBtn" onclick="toggleSound()"> SND</button>  <button onclick="openAuditLog()" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:bold;cursor:pointer;">LOG</button>
+<button onclick="openLvlModal()" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:bold;cursor:pointer;">LVL</button>
 
       <button class="mini-btn" id="zenBtn" onclick="toggleZen()">SNP</button>
       <button class="mini-btn on" id="langBtn" onclick="toggleLang()">عربي</button>
@@ -872,6 +873,62 @@ fetchNewsFeeds();
     }
 
     setInterval(checkAuditAlerts, 4000);
+  </script>
+  <div id="lvlModal" class="log-modal">
+    <div class="log-box" style="max-width:560px;">
+      <div class="log-hdr">
+        <div>
+          <div style="color:#38bdf8;font-weight:bold;font-size:13px;">MTF VALUE AREA, FIBO, PIVOTS & FLIP</div>
+          <div id="lvlLivePx" style="color:#fbbf24;font-size:11px;margin-top:2px;">XAUUSD LIVE: ---</div>
+        </div>
+        <button onclick="document.getElementById('lvlModal').style.display='none'" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-weight:bold;cursor:pointer;">✕</button>
+      </div>
+      <div id="lvlGridContainer" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+      <div id="lvlDailyContainer" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let lvlTimer = null;
+    function renderTFCard(tfName, d) {
+      if (!d || !d.poc) return "";
+      return `
+        <div style="background:#111827;border:1px solid #263147;border-radius:8px;padding:8px;font-size:10.5px;line-height:1.55;">
+          <div style="color:#38bdf8;font-weight:bold;border-bottom:1px solid #1f2937;padding-bottom:3px;margin-bottom:4px;">${tfName}</div>
+          <div style="display:flex;justify-content:space-between;color:#e5e7eb;"><span>VAH: <b>${d.vah}</b></span><span>VAL: <b>${d.val}</b></span></div>
+          <div style="color:#fbbf24;font-weight:bold;">POC (CORE): ${d.poc}</div>
+          <div style="border-top:1px dashed #263147;margin:4px 0;"></div>
+          <div style="color:#f87171;">FIB-H (SELL): <b>${d.fh}</b></div>
+          <div style="color:#fbbf24;">FIB-0.618: <b>${d.f6}</b></div>
+          <div style="color:#34d399;">FIB-L (BUY): <b>${d.fl}</b></div>
+          <div style="border-top:1px dashed #263147;margin:4px 0;"></div>
+          <div style="display:flex;justify-content:space-between;color:#fca5a5;"><span>R2: ${d.r2}</span><span>R1: ${d.r1}</span></div>
+          <div style="color:#fde047;font-weight:bold;background:rgba(250,204,21,0.1);padding:1px 4px;border-radius:4px;margin:2px 0;">⚡ FLIP: ${d.flip}</div>
+          <div style="display:flex;justify-content:space-between;color:#6ee7b7;"><span>S1: ${d.s1}</span><span>S2: ${d.s2}</span></div>
+        </div>`;
+    }
+
+    async function refreshLvlData() {
+      if (document.getElementById("lvlModal").style.display !== "block") return;
+      try {
+        const res = await fetch(AUDIT_DB + "/mtf_levels.json?t=" + Date.now());
+        const data = await res.json();
+        if (!data || !data.M5) return;
+        document.getElementById("lvlLivePx").innerText = "XAUUSD LIVE: " + Number(data.px).toFixed(2);
+        document.getElementById("lvlGridContainer").innerHTML =
+          renderTFCard("M5 (5 MIN)", data.M5) +
+          renderTFCard("M15 (15 MIN)", data.M15) +
+          renderTFCard("H1 (1 HOUR)", data.H1) +
+          renderTFCard("H4 (4 HOUR)", data.H4);
+        document.getElementById("lvlDailyContainer").innerHTML = renderTFCard("D1 (DAILY MACRO COMPLETE)", data.D1);
+      } catch (e) {}
+    }
+
+    function openLvlModal() {
+      document.getElementById("lvlModal").style.display = "block";
+      refreshLvlData();
+      if (!lvlTimer) lvlTimer = setInterval(refreshLvlData, 4000);
+    }
   </script>
 
 </body>
