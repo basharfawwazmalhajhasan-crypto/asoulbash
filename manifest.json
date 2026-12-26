@@ -1,10 +1,8 @@
 {
   "name": "Asouli Quant Desk PRO",
   "short_name": "Asouli Desk",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "index.html",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#050810",
   "theme_color": "#050810",
   "icons": [
