@@ -1,15 +1,18 @@
 {
+  "id": "/asoulbash/",
   "name": "Asouli Quant Desk PRO",
   "short_name": "Asouli Desk",
-  "start_url": "./",
+  "start_url": "/asoulbash/",
+  "scope": "/asoulbash/",
   "display": "standalone",
   "background_color": "#050810",
   "theme_color": "#050810",
   "icons": [
     {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "icon.png.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
