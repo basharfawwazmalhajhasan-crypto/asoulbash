@@ -645,6 +645,9 @@ fetchNewsFeeds();
        async function fetchNewsFeeds() {
       document.getElementById("ntFedTag").innerText = curLang === "ar" ? "الفيدرالي" : "FED";
       document.getElementById("ntBrkTag").innerText = curLang === "ar" ? "عاجل" : "FLASH";
+      const animName = curLang === "ar" ? "scrollTxtAr 26s linear infinite" : "scrollTxt 26s linear infinite";
+      document.getElementById("ntFedTxt").style.animation = animName;
+      document.getElementById("ntBrkTxt").style.animation = animName;
 
       const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?rss_url=";
       const ffFeed = "https://nfs." + "faireconomy" + ".media/ff_calendar_thisweek.xml";
