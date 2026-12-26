@@ -123,6 +123,7 @@
       <button class="mini-btn on" onclick="open6H()">6H LIQ</button>
       <button class="mini-btn" id="sndBtn" onclick="toggleSound()"> SND</button>  <button onclick="openAuditLog()" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:bold;cursor:pointer;">LOG</button>
 <button onclick="openLvlModal()" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:bold;cursor:pointer;">LVL</button>
+<button onclick="openLiqModal()" style="background:#064e3b;color:#34d399;border:1px solid #34d399;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:bold;cursor:pointer;">LIQ</button>
 
       <button class="mini-btn" id="zenBtn" onclick="toggleZen()">SNP</button>
       <button class="mini-btn on" id="langBtn" onclick="toggleLang()">عربي</button>
@@ -928,6 +929,63 @@ fetchNewsFeeds();
       document.getElementById("lvlModal").style.display = "block";
       refreshLvlData();
       if (!lvlTimer) lvlTimer = setInterval(refreshLvlData, 4000);
+    }
+  </script>
+  <div id="liqModal" class="log-modal">
+    <div class="log-box" style="max-width:560px;">
+      <div class="log-hdr">
+        <div>
+          <div style="color:#34d399;font-weight:bold;font-size:13px;">MTF LIQUIDITY WALLS & DELTA (5 TF)</div>
+          <div id="liqLivePx" style="color:#fbbf24;font-size:12px;font-weight:bold;margin-top:2px;">XAUUSD LIVE: ---</div>
+        </div>
+        <button onclick="document.getElementById('liqModal').style.display='none'" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-weight:bold;cursor:pointer;">✕</button>
+      </div>
+      <div id="liqGridContainer" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+      <div id="liqDailyContainer" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let liqTimer = null;
+    function formatLiqCard(tfTitle, rawTxt) {
+      if (!rawTxt) return `<div style="background:#111827;border:1px solid #263147;border-radius:8px;padding:8px;font-size:10px;color:#6b7280;">${tfTitle}: WAITING...</div>`;
+      const parts = rawTxt.split("|").map(s => s.trim()).filter(s => s.length > 0 && !s.includes("LIQUIDITY"));
+      let rows = "";
+      parts.slice(0, 8).forEach(line => {
+        let col = "#e5e7eb";
+        if (line.includes("DLT:")) col = line.includes("+") ? "#10b981" : "#ef4444";
+        else if (line.includes("SELL")) col = "#f87171";
+        else if (line.includes("POC")) col = "#fbbf24";
+        else if (line.includes("BUY")) col = "#34d399";
+        rows += `<div style="color:${col};border-bottom:1px solid rgba(255,255,255,0.04);padding:2px 0;">${line}</div>`;
+      });
+      return `
+        <div style="background:#111827;border:1px solid #263147;border-radius:8px;padding:8px;font-size:10px;line-height:1.45;">
+          <div style="color:#34d399;font-weight:bold;border-bottom:1px solid #1f2937;padding-bottom:3px;margin-bottom:4px;">${tfTitle}</div>
+          ${rows}
+        </div>`;
+    }
+
+    async function refreshLiqData() {
+      if (document.getElementById("liqModal").style.display !== "block") return;
+      try {
+        const res = await fetch(AUDIT_DB + "/mtf_liquidity.json?t=" + Date.now());
+        const data = await res.json();
+        if (!data) return;
+        document.getElementById("liqLivePx").innerText = "XAUUSD LIVE: " + Number(data.px).toFixed(2);
+        document.getElementById("liqGridContainer").innerHTML =
+          formatLiqCard("M5 (5 MIN)", data.M5) +
+          formatLiqCard("M15 (15 MIN)", data.M15) +
+          formatLiqCard("H1 (1 HOUR)", data.H1) +
+          formatLiqCard("H4 (4 HOUR)", data.H4);
+        document.getElementById("liqDailyContainer").innerHTML = formatLiqCard("D1 (DAILY MACRO)", data.D1);
+      } catch (e) {}
+    }
+
+    function openLiqModal() {
+      document.getElementById("liqModal").style.display = "block";
+      refreshLiqData();
+      if (!liqTimer) liqTimer = setInterval(refreshLiqData, 3000);
     }
   </script>
 
