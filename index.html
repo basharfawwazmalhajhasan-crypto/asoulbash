@@ -41,6 +41,13 @@
     .nt-brk { background: rgba(255, 215, 0, 0.15); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.4); }
     .nt-marquee { display: inline-block; animation: scrollTxt 26s linear infinite; color: var(--white); }
     .nt-marquee:hover { animation-play-state: paused; }
+        .log-modal { display:none; position:fixed; inset:0; background:rgba(5,8,16,0.96); z-index:9999; padding:14px; overflow-y:auto; direction:ltr; text-align:left; font-family:monospace; }
+    .log-box { max-width:520px; margin:0 auto; background:#0b101d; border:1px solid #2a3550; border-radius:10px; padding:12px; }
+    .log-hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e273d; padding-bottom:8px; margin-bottom:10px; }
+    .log-arch { background:#111827; border:1px solid #374151; border-radius:6px; padding:7px 9px; font-size:11px; color:#fbbf24; margin-bottom:8px; }
+    .t-card { border-radius:7px; padding:8px 10px; margin-bottom:7px; font-size:11px; line-height:1.5; border-left:4px solid #fbbf24; background:#111827; }
+    .t-win { border-left-color:#10b981; background:rgba(16,185,129,0.08); }
+    .t-loss { border-left-color:#ef4444; background:rgba(239,68,68,0.08); }
         @keyframes scrollTxt { 0% { transform: translateX(60%); } 100% { transform: translateX(-100%); } }
     body[style*="rtl"] .nt-marquee, [dir="rtl"] .nt-marquee { animation: scrollTxtAr 26s linear infinite; }
     @keyframes scrollTxtAr { 0% { transform: translateX(-60%); } 100% { transform: translateX(100%); } }
@@ -114,7 +121,8 @@
     </div>
     <div class="top-btns">
       <button class="mini-btn on" onclick="open6H()">6H LIQ</button>
-      <button class="mini-btn" id="sndBtn" onclick="toggleSound()">SND</button>
+      <button class="mini-btn" id="sndBtn" onclick="toggleSound()"> SND</button>  <button onclick="openAuditLog()" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:bold;cursor:pointer;">LOG</button>
+
       <button class="mini-btn" id="zenBtn" onclick="toggleZen()">SNP</button>
       <button class="mini-btn on" id="langBtn" onclick="toggleLang()">عربي</button>
     </div>
@@ -755,6 +763,117 @@ fetchNewsFeeds();
     setInterval(pingPresence, 10000);
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
+    <div id="auditModal" class="log-modal">
+    <div class="log-box">
+      <div class="log-hdr">
+        <span style="color:#fbbf24;font-weight:bold;font-size:13px;">ASOULI QUANT AUDIT LOG (EN)</span>
+        <button onclick="document.getElementById('auditModal').style.display='none'" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:3px 9px;font-weight:bold;cursor:pointer;">✕</button>
+      </div>
+      <div id="monthlySummaryBar" class="log-arch">LOADING MONTHLY SUMMARY...</div>
+      <div id="monthlyArchiveList"></div>
+      <div id="tradesLogList" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const AUDIT_DB = "https://asouli-terminal-default-rtdb." + "europe-west1.firebasedatabase" + ".app";
+    let lastNotifiedTradeNum = Number(localStorage.getItem("aq_last_trade_num") || 0);
+
+    function playTradeAlertChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    async function checkAuditAlerts() {
+      try {
+        const res = await fetch(AUDIT_DB + "/audit_summary.json?t=" + Date.now());
+        const sum = await res.json();
+        if (!sum || !sum.lastNum) return;
+        if (sum.lastNum > lastNotifiedTradeNum && sum.lastStatus === "OPEN") {
+          lastNotifiedTradeNum = sum.lastNum;
+          localStorage.setItem("aq_last_trade_num", String(sum.lastNum));
+          playTradeAlertChime();
+        }
+      } catch (e) {}
+    }
+
+    async function openAuditLog() {
+      document.getElementById("auditModal").style.display = "block";
+      const sumEl = document.getElementById("monthlySummaryBar");
+      const archEl = document.getElementById("monthlyArchiveList");
+      const listEl = document.getElementById("tradesLogList");
+      sumEl.innerText = "SYNCING QUANT JOURNAL...";
+      archEl.innerHTML = ""; listEl.innerHTML = "";
+
+      try {
+        const [sumRes, archRes] = await Promise.all([
+          fetch(AUDIT_DB + "/audit_summary.json?t=" + Date.now()),
+          fetch(AUDIT_DB + "/monthly_archive.json?t=" + Date.now())
+        ]);
+        const sum = await sumRes.json();
+        const arch = await archRes.json() || {};
+
+        const archKeys = Object.keys(arch).sort().reverse();
+        archKeys.forEach(k => {
+          const m = arch[k];
+          const pColor = m.netPips >= 0 ? "#10b981" : "#ef4444";
+          archEl.innerHTML += `<div class="log-arch" style="color:#e5e7eb;"><b>${m.label}:</b> ${m.total} TRADES | <span style="color:#10b981">${m.wins} WIN (${m.winRate}%)</span> | <span style="color:#ef4444">${m.losses} LOSS</span> | <span style="color:${pColor}">${m.netPips >= 0 ? "+" : ""}${m.netPips} PIPS</span></div>`;
+        });
+
+        if (!sum || !sum.monthKey) {
+          sumEl.innerText = "NO TRADES RECORDED YET — AWAITING QUANT SIGNAL";
+          return;
+        }
+
+        const pCol = sum.netPips >= 0 ? "#10b981" : "#ef4444";
+        sumEl.innerHTML = `<b>${sum.monthLabel} (CURRENT):</b> ${sum.total} TRADES | <span style="color:#10b981">${sum.wins} WIN (${sum.winRate}%)</span> | <span style="color:#ef4444">${sum.losses} LOSS</span> | <span style="color:${pCol}">${sum.netPips >= 0 ? "+" : ""}${sum.netPips} PIPS</span>`;
+
+        const trRes = await fetch(AUDIT_DB + "/audit_months/" + sum.monthKey + "/trades.json?t=" + Date.now());
+        const trades = await trRes.json() || {};
+        const keys = Object.keys(trades).sort().reverse();
+
+        if (!keys.length) {
+          listEl.innerHTML = `<div style="color:#9ca3af;font-size:11px;text-align:center;padding:15px;">NO TRADES IN THIS MONTH YET</div>`;
+          return;
+        }
+
+        keys.forEach(k => {
+          const t = trades[k];
+          const cls = t.status === "WIN" ? "t-card t-win" : (t.status === "LOSS" ? "t-card t-loss" : "t-card");
+          const badgeCol = t.status === "WIN" ? "#10b981" : (t.status === "LOSS" ? "#ef4444" : "#fbbf24");
+          const pipsTxt = t.status === "OPEN" ? "ACTIVE" : `${t.pips >= 0 ? "+" : ""}${t.pips} PIPS`;
+          listEl.innerHTML += `
+            <div class="${cls}">
+              <div style="display:flex;justify-content:space-between;font-weight:bold;">
+                <span style="color:#fff;">#${t.num} | ${t.dir} [${t.tf}] (SCORE: ${t.score}%)</span>
+                <span style="color:${badgeCol};">${t.status} (${pipsTxt})</span>
+              </div>
+              <div style="color:#d1d5db;margin-top:3px;">
+                ENTRY: <b>${t.entry}</b> | TP1: <b>${t.tp1}</b> | SL: <b>${t.sl}</b> ${t.status !== "OPEN" ? `| EXIT: <b>${t.exit}</b>` : ""}
+              </div>
+              <div style="color:#9ca3af;font-size:10px;margin-top:2px;">
+                OPEN: ${t.openDxb} DXB (${t.openSrv} SRV) ${t.closeDxb ? `→ CLOSE: ${t.closeDxb} DXB (${t.closeSrv} SRV)` : ""}
+              </div>
+            </div>`;
+        });
+      } catch (e) {
+        sumEl.innerText = "ERROR LOADING AUDIT LOG";
+      }
+    }
+
+    setInterval(checkAuditAlerts, 4000);
+  </script>
+
 </body>
 </html>
 
