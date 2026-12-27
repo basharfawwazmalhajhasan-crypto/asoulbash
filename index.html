@@ -133,6 +133,15 @@
     }
         /* جعل خط شريط الأخبار أبيض ناصع وأكبر حبة */
     .nt-marquee, #ntFedTxt, #ntBrkTxt {
+          /* وميض كلمتي LIQ و DLT عند تحرك السعر عكس السيولة */
+    @keyframes liqDltFlash {
+      0%, 100% { opacity: 1; text-shadow: 0 0 10px currentColor; }
+      50% { opacity: 0.25; text-shadow: none; }
+    }
+    .div-blink {
+      animation: liqDltFlash 0.9s infinite !important;
+    }
+
       color: #ffffff !important;
       font-size: 13px !important;
       font-weight: 600 !important;
@@ -557,6 +566,16 @@
         const aligned = (buyPct >= 50 && isBullDlt) || (buyPct < 50 && !isBullDlt);
         synEl.innerText = aligned ? (curLang === "ar" ? "توافق طاقة" : "SYNERGY ALIGN") : (curLang === "ar" ? "امتصاص سيولة" : "ABSORPTION");
         synEl.className = aligned ? "c-grn" : "c-gld";
+                const dopnPx = extractNum(latestData.dopen);
+        const liqEl = document.getElementById("enLiqLbl");
+        const dltLblEl = document.getElementById("enDltLbl");
+        const isDivergence = livePx && dopnPx && (
+          (livePx > dopnPx && buyPct <= 48 && !isBullDlt) ||
+          (livePx < dopnPx && buyPct >= 52 && isBullDlt)
+        );
+        liqEl.classList.toggle("div-blink", !!isDivergence);
+        dltLblEl.classList.toggle("div-blink", !!isDivergence);
+
       } else {
         liqBar.style.width = "0%";
         dltBar.style.width = "0%";
