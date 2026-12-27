@@ -131,6 +131,40 @@
       text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
       letter-spacing: 0.5px;
     }
+        /* تثبيت شريط السعر والبيانات الأساسية في سقف الشاشة عند النزول للأسفل */
+    .top-bar {
+      position: sticky !important;
+      top: 0;
+      z-index: 1002;
+    }
+    .hero-strip {
+      position: sticky !important;
+      top: 46px;
+      z-index: 1001;
+      background: rgba(8, 13, 24, 0.96) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+    }
+    .grid-2.zen-hide {
+      position: sticky !important;
+      top: 94px;
+      z-index: 1000;
+      background: rgba(10, 16, 28, 0.96) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+        /* تثبيت بطاقة السعر والبيانات الأساسية في الأعلى عند النزول للأسفل */
+    .hero-grid, .price-row, #pxBox {
+      scroll-margin-top: 10px;
+    }
+    .top-bar {
+      position: sticky !important;
+      top: 0;
+      z-index: 1001;
+    }
+
     .card, .sess-box, .kv-box, .ticket-box {
       background: linear-gradient(145deg, rgba(17, 25, 42, 0.85), rgba(10, 15, 27, 0.92)) !important;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
