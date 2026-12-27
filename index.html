@@ -368,6 +368,12 @@
       const tip = details.slice(0, 5).join(" | ");
       return "<span class='" + cls + "' onclick=\"event.stopPropagation(); showToast('" + tip + "')\">×" + count + "</span>";
     }
+       function extractWallPct(raw) {
+      if (!raw) return "";
+      const m = String(raw).match(/\((\d+%)\)/);
+      return m ? " <span style='color:#ffd700;font-size:10px;'>(" + m[1] + ")</span>" : "";
+    }
+
     function renderTF() {
       if (!latestData || !latestData.timeframes || !latestData.timeframes[currentTF]) return;
       const d = latestData.timeframes[currentTF];
@@ -379,26 +385,24 @@
       dltEl.innerText = tr(d.card_dlt || "DLT: ---");
       dltEl.className = (d.card_dlt || "").includes("+") ? "c-grn" : ((d.card_dlt || "").includes("-") ? "c-red" : "c-gld");
 
-      const hasFlowData = d.bs_pct && d.bs_pct !== "---" && d.vol_x && d.vol_x !== "---";
+      const hasFlowData = d.bs_pct && d.bs_pct !== "---";
       const buyPct = parseInt(d.bs_pct);
-      const volNum = parseFloat((d.vol_x || "").replace(/[^0-9.]/g, ""));
       const liqBar = document.getElementById("enLiqBar");
       const dltBar = document.getElementById("enDltBar");
       const synEl = document.getElementById("enSynLbl");
 
-      if (hasFlowData && !isNaN(buyPct) && !isNaN(volNum)) {
-        const liqPower = Math.min(100, Math.max(10, Math.round((buyPct * 0.6) + (volNum * 20))));
+      if (hasFlowData && !isNaN(buyPct)) {
         const isBullDlt = (d.card_dlt || "").includes("+") || buyPct >= 50;
-        const dltPower = Math.min(100, Math.max(10, Math.abs(buyPct - 50) * 3 + 35));
+        const dltPower = Math.min(100, Math.max(15, Math.abs(buyPct - 50) * 3 + 40));
 
-        liqBar.style.width = liqPower + "%";
+        liqBar.style.width = buyPct + "%";
         liqBar.style.background = buyPct >= 50 ? "#00e676" : "#ff5252";
         dltBar.style.width = dltPower + "%";
         dltBar.style.background = isBullDlt ? "#00e676" : "#ff5252";
 
-        document.getElementById("enLiqLbl").innerText = "LIQ " + liqPower + "% (" + d.vol_x + ")";
+        document.getElementById("enLiqLbl").innerText = "LIQ: " + d.bs_pct + (d.vol_x && d.vol_x !== "---" ? " (" + d.vol_x + ")" : "");
         document.getElementById("enLiqLbl").className = buyPct >= 50 ? "c-grn" : "c-red";
-        document.getElementById("enDltLbl").innerText = "DLT " + d.bs_pct;
+        document.getElementById("enDltLbl").innerText = tr(d.card_dlt || "DLT: ---");
         document.getElementById("enDltLbl").className = isBullDlt ? "c-grn" : "c-red";
 
         const aligned = (buyPct >= 50 && isBullDlt) || (buyPct < 50 && !isBullDlt);
@@ -431,6 +435,7 @@
         const num = extractNum(r.raw);
         const hasPrice = (num !== null && num > 0);
         const pxStr = hasPrice ? num.toFixed(2) : "---";
+        const wallPctHtml = hasPrice ? extractWallPct(r.raw) : "";
         const dist = (hasPrice && livePx) ? ((num - livePx) >= 0 ? "+" + (num - livePx).toFixed(1) + "p" : (num - livePx).toFixed(1) + "p") : "";
         const badge = hasPrice ? getConfluenceBadge(num, pool) : "";
         const cls = r.poc ? "lad-row poc-row" : "lad-row";
@@ -438,7 +443,7 @@
         const lblCol = hasPrice ? r.col : "#475569";
 
         html += "<div class='" + cls + "' " + (hasPrice ? "onclick=\"copyVal('" + pxStr + "')\"" : "") + ">";
-        html += "<div class='lad-top'><span style='color:" + lblCol + "'>" + r.lbl + "</span>";
+        html += "<div class='lad-top'><span style='color:" + lblCol + "'>" + r.lbl + wallPctHtml + "</span>";
         html += "<span><strong style='color:" + lblCol + "'>" + pxStr + "</strong>" + badge + " <span class='c-slv' style='font-size:9.5px'>" + dist + "</span></span></div>";
         if (hasPrice && hasFlowData) {
           html += "<div class='lad-bars'><div class='lad-b1' style='width:" + r.w + "%; background:" + r.col + "'></div>";
@@ -607,7 +612,6 @@
       const lot = Math.max(0.01, (riskUsd / (slPts * 100))).toFixed(2);
       document.getElementById("calcOut").innerHTML = "LOT: " + lot + " <button class='cp-btn' onclick=\"copyVal('" + lot + "')\">COPY</button>";
     }
-
     function selectTF(tf, btn) { currentTF = tf; document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderTF(); }
     function toggleSound() { soundOn = !soundOn; document.getElementById("sndBtn").classList.toggle("on", soundOn); showToast(soundOn ? "VOICE ON" : "VOICE OFF"); }
     function toggleZen() { document.body.classList.toggle("zen-mode"); document.getElementById("zenBtn").classList.toggle("on"); }
@@ -615,7 +619,7 @@
       document.getElementById("mainHtml").setAttribute("lang", curLang);
       document.getElementById("langBtn").innerText = i18n[curLang].btn;
       document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (i18n[curLang][k]) el.innerText = i18n[curLang][k]; });
-fetchNewsFeeds();
+      fetchNewsFeeds();
       if (latestData) updateUI(latestData);
     }
     function toggleLang() { curLang = curLang === "en" ? "ar" : "en"; localStorage.setItem("asouli_lang", curLang); applyLang(); }
@@ -629,7 +633,7 @@ fetchNewsFeeds();
         updateUI(data);
       } catch (e) { document.getElementById("updTime").innerText = "RETRYING..."; }
     }
-       applyLang();
+    applyLang();
 
     const fedRoster = {
       "warsh": { en: "WARSH [CHAIR]", ar: "وارش [الرئيس]" },
@@ -652,7 +656,7 @@ fetchNewsFeeds();
 
     const daysMap = { "Mon": "الإثنين", "Tue": "الثلاثاء", "Wed": "الأربعاء", "Thu": "الخميس", "Fri": "الجمعة" };
 
-       async function fetchNewsFeeds() {
+    async function fetchNewsFeeds() {
       document.getElementById("ntFedTag").innerText = curLang === "ar" ? "الفيدرالي" : "FED";
       document.getElementById("ntBrkTag").innerText = curLang === "ar" ? "عاجل" : "FLASH";
       const animName = curLang === "ar" ? "scrollTxtAr 26s linear infinite" : "scrollTxt 26s linear infinite";
@@ -662,6 +666,7 @@ fetchNewsFeeds();
       const apiBase = "https://api." + "rss2json" + ".com/v1/api.json?rss_url=";
       const ffFeed = "https://nfs." + "faireconomy" + ".media/ff_calendar_thisweek.xml";
       const enFeed = "https://search." + "cnbc" + ".com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114";
+      const argaamFeed = "https://www." + "argaam" + ".com/ar/rss/ho-main-news";
 
       try {
         const ffRes = await fetch(apiBase + encodeURIComponent(ffFeed));
@@ -691,35 +696,50 @@ fetchNewsFeeds();
           : "FED: AWAITING NEW WEEKLY SCHEDULE";
       }
 
+      const brkEl = document.getElementById("ntBrkTxt");
+      let combinedItems = [];
+
+      try {
+        const argRes = await fetch(apiBase + encodeURIComponent(argaamFeed));
+        const argData = await argRes.json();
+        const fedKwAr = /(الفيدرالي|الاحتياطي الفيدرالي|الفائدة|باول|وارش|المركزي الأمريكي)/i;
+        const argFed = (argData.items || [])
+          .map(i => (i.title || "").trim())
+          .filter(t => t && fedKwAr.test(t))
+          .slice(0, 2)
+          .map(t => "أرقام: " + t);
+        combinedItems = combinedItems.concat(argFed);
+      } catch (e) {}
+
       try {
         const newsRes = await fetch(apiBase + encodeURIComponent(enFeed));
         const newsData = await newsRes.json();
         const kw = /(trump|tariff|china|truce|fed|warsh|powell|gold|xau|rate|inflation|dollar|economy|trade)/i;
-                const blockList = /(uae|emirates|emirati|dubai|abu dhabi|الإمارات|الامارات|إماراتي|اماراتي|إماراتية|اماراتية|دبي|أبوظبي|ابوظبي)/i;
+        const blockList = /(uae|emirates|emirati|dubai|abu dhabi|الإمارات|الامارات|إماراتي|اماراتي|إماراتية|اماراتية|دبي|أبوظبي|ابوظبي)/i;
         const allTitles = (newsData.items || []).map(item => (item.title || "").trim()).filter(t => t && !blockList.test(t));
-;
 
         const matched = allTitles.filter(t => kw.test(t));
         const others = allTitles.filter(t => !kw.test(t));
-        const top3 = matched.concat(others).slice(0, 3);
+        let topCnbc = matched.concat(others).slice(0, 3).join("   ///   ");
 
-        const brkEl = document.getElementById("ntBrkTxt");
-        if (top3.length) {
-          let joined = top3.join("   ///   ");
-          if (curLang === "ar") {
-            try {
-              const trUrl = "https://translate." + "googleapis" + ".com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(joined);
-              const trRes = await fetch(trUrl);
-              const trJson = await trRes.json();
-              joined = trJson[0].map(x => x[0]).join("");
-            } catch (e) {}
-          }
-                  if (blockList.test(joined)) { joined = ""; }
-
-  brkEl.innerText = joined;
-          brkEl.className = /(tariff|war|emergency|رسوم|حرب|طارئ)/i.test(joined) ? "nt-marquee c-red" : "nt-marquee c-gld";
+        if (topCnbc && curLang === "ar") {
+          try {
+            const trUrl = "https://translate." + "googleapis" + ".com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(topCnbc);
+            const trRes = await fetch(trUrl);
+            const trJson = await trRes.json();
+            topCnbc = trJson[0].map(x => x[0]).join("");
+          } catch (e) {}
+        }
+        if (topCnbc && !blockList.test(topCnbc)) {
+          combinedItems.push(topCnbc);
         }
       } catch (e) {}
+
+      if (combinedItems.length) {
+        const finalTxt = combinedItems.join("   ///   ");
+        brkEl.innerText = finalTxt;
+        brkEl.className = /(tariff|war|emergency|رسوم|حرب|طارئ)/i.test(finalTxt) ? "nt-marquee c-red" : "nt-marquee c-gld";
+      }
     }
 
     fetchLiveData();
@@ -727,8 +747,7 @@ fetchNewsFeeds();
     fetchNewsFeeds();
     setInterval(fetchNewsFeeds, 60000);
 
-    // نظام عداد المتواجدين الآن (Live Presence)
-        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
     let savedUid = localStorage.getItem("aq_device_uid");
     if (!savedUid) {
       savedUid = "dev_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 9999);
@@ -736,7 +755,6 @@ fetchNewsFeeds();
     }
     const myId = tgUser ? ("tg_" + tgUser.id) : savedUid;
     const myName = tgUser ? (tgUser.first_name || "Trader") : ("App_" + savedUid.slice(-4));
-
     const dbBase = "https://asouli-terminal-default-rtdb." + "europe-west1.firebasedatabase" + ".app/online";
 
     async function pingPresence() {
@@ -763,7 +781,7 @@ fetchNewsFeeds();
 
     pingPresence();
     setInterval(pingPresence, 10000);
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
     <div id="auditModal" class="log-modal">
     <div class="log-box">
