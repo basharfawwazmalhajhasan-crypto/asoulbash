@@ -748,8 +748,7 @@
           window.speechSynthesis.speak(new SpeechSynthesisUtterance(vTxt));
         }
         lastVerdict = vTxt;
-             // تنبيه صوتي باللغة العربية لسيولة الفريم اليومي (D1)
-             lastVerdict = vTxt;
+            
 
         // 1. تنبيه صوتي باللغة العربية لسيولة الفريم اليومي (D1)
         if (soundOn && data.timeframes && data.timeframes.D1 && "speechSynthesis" in window) {
@@ -807,7 +806,7 @@
 
         const fmtTicket = (line) => {
 
-        const fmtTicket = (line) => {
+        
           const n = extractNum(line);
           return tr(line || "---") + (n ? "<button class='cp-btn' onclick=\"copyVal('" + n.toFixed(2) + "')\">COPY</button>" : "");
         };
