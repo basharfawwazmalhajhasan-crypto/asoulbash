@@ -963,8 +963,8 @@
     </div>
   </div>
 
-  <script>
-    const AUDIT_DB = "https://asouli-terminal-default-rtdb." + "europe-west1.firebasedatabase" + ".app";
+    <script>
+    const AUDIT_DB = "https://firebasedatabase.app";
     let lastNotifiedTradeNum = Number(localStorage.getItem("aq_last_trade_num") || 0);
 
     function playTradeAlertChime() {
@@ -1022,8 +1022,8 @@
           sumEl.innerText = "NO TRADES RECORDED YET — AWAITING QUANT SIGNAL";
           return;
         }
-******************************************************************************
-               const pCol = sum.netPips >= 0 ? "#10b981" : "#ef4444";
+
+        const pCol = sum.netPips >= 0 ? "#10b981" : "#ef4444";
         const balVal = (sum.balance !== undefined) ? Number(sum.balance).toFixed(2) : "100.00";
         const usdVal = (sum.netUSD !== undefined) ? Number(sum.netUSD).toFixed(2) : "0.00";
         sumEl.innerHTML = `
@@ -1063,8 +1063,6 @@
               </div>
             </div>`;
         });
-
-        
       } catch (e) {
         sumEl.innerText = "ERROR LOADING AUDIT LOG";
       }
@@ -1072,6 +1070,8 @@
 
     setInterval(checkAuditAlerts, 4000);
   </script>
+
+  
   <div id="lvlModal" class="log-modal">
     <div class="log-box" style="max-width:560px;">
       <div class="log-hdr">
