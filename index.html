@@ -748,6 +748,64 @@
           window.speechSynthesis.speak(new SpeechSynthesisUtterance(vTxt));
         }
         lastVerdict = vTxt;
+             // تنبيه صوتي باللغة العربية لسيولة الفريم اليومي (D1)
+             lastVerdict = vTxt;
+
+        // 1. تنبيه صوتي باللغة العربية لسيولة الفريم اليومي (D1)
+        if (soundOn && data.timeframes && data.timeframes.D1 && "speechSynthesis" in window) {
+          const d1 = data.timeframes.D1;
+          const d1Sell = extractNum(d1.shvn1) || extractNum(d1.shvn2) || extractNum(d1.shvn3);
+          const d1Buy  = extractNum(d1.bhvn1) || extractNum(d1.bhvn2) || extractNum(d1.bhvn3);
+          const d1Key  = (d1Sell || 0) + "_" + (d1Buy || 0);
+          if (d1Key !== "0_0" && window._lastD1LiqKey !== d1Key) {
+            window._lastD1LiqKey = d1Key;
+            let arMsg = "تنبيه سيولة اليومي. ";
+            if (d1Sell) arMsg += "سيولة بيعية عند " + d1Sell.toFixed(0) + ". ";
+            if (d1Buy)  arMsg += "سيولة شرائية عند " + d1Buy.toFixed(0) + ".";
+            const utter = new SpeechSynthesisUtterance(arMsg);
+            utter.lang = "ar-SA";
+            window.speechSynthesis.speak(utter);
+          }
+        }
+
+        // 2. تنبيه صوتي باللغة العربية لفجوات الساعة (H1) والربع ساعة (M15) بشرط وجود جدار سيولة (HVN)
+        if (soundOn && data.timeframes && "speechSynthesis" in window) {
+          window._lastFvgKeys = window._lastFvgKeys || {};
+          const fvgTargets = [
+            { tf: "H1", arName: "فريم الساعة" },
+            { tf: "M15", arName: "فريم الربع ساعة" }
+          ];
+
+          fvgTargets.forEach(item => {
+            const tfData = data.timeframes[item.tf];
+            if (!tfData || !tfData.fvg || tfData.fvg === "---") return;
+
+            const fvgStr = String(tfData.fvg).toUpperCase();
+            const isSellFvg = fvgStr.includes("SELL");
+            const isBuyFvg  = fvgStr.includes("BUY");
+
+            const hasSellWall = (extractNum(tfData.shvn1) !== null || extractNum(tfData.shvn2) !== null || extractNum(tfData.shvn3) !== null);
+            const hasBuyWall  = (extractNum(tfData.bhvn1) !== null || extractNum(tfData.bhvn2) !== null || extractNum(tfData.bhvn3) !== null);
+
+            const nums = fvgStr.match(/\d{3,5}(?:\.\d+)?/g);
+            const rangeTxt = (nums && nums.length >= 2) ? (" من " + nums[0] + " إلى " + nums[1]) : (nums && nums.length === 1 ? (" عند " + nums[0]) : "");
+            const uniqueKey = item.tf + "_" + fvgStr + "_" + (hasSellWall ? "SW" : "") + (hasBuyWall ? "BW" : "");
+
+            if (isSellFvg && hasSellWall && window._lastFvgKeys[item.tf] !== uniqueKey) {
+              window._lastFvgKeys[item.tf] = uniqueKey;
+              const u = new SpeechSynthesisUtterance("ظهور فجوة بيعية مع سيولة بيعية على " + item.arName + rangeTxt);
+              u.lang = "ar-SA";
+              window.speechSynthesis.speak(u);
+            } else if (isBuyFvg && hasBuyWall && window._lastFvgKeys[item.tf] !== uniqueKey) {
+              window._lastFvgKeys[item.tf] = uniqueKey;
+              const u = new SpeechSynthesisUtterance("ظهور فجوة شرائية مع سيولة شرائية على " + item.arName + rangeTxt);
+              u.lang = "ar-SA";
+              window.speechSynthesis.speak(u);
+            }
+          });
+        }
+
+        const fmtTicket = (line) => {
 
         const fmtTicket = (line) => {
           const n = extractNum(line);
