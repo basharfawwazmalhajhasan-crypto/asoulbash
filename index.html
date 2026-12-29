@@ -913,7 +913,7 @@
     fetchLiveData();
     setInterval(fetchLiveData, 2500);
     fetchNewsFeeds();
-    setInterval(fetchNewsFeeds, 60000);
+    setInterval(fetchNewsFeeds,300000);
 
     const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
     let savedUid = localStorage.getItem("aq_device_uid");
@@ -1022,9 +1022,15 @@
           sumEl.innerText = "NO TRADES RECORDED YET — AWAITING QUANT SIGNAL";
           return;
         }
-
-        const pCol = sum.netPips >= 0 ? "#10b981" : "#ef4444";
-        sumEl.innerHTML = `<b>${sum.monthLabel} (CURRENT):</b> ${sum.total} TRADES | <span style="color:#10b981">${sum.wins} WIN (${sum.winRate}%)</span> | <span style="color:#ef4444">${sum.losses} LOSS</span> | <span style="color:${pCol}">${sum.netPips >= 0 ? "+" : ""}${sum.netPips} PIPS</span>`;
+******************************************************************************
+               const pCol = sum.netPips >= 0 ? "#10b981" : "#ef4444";
+        const balVal = (sum.balance !== undefined) ? Number(sum.balance).toFixed(2) : "100.00";
+        const usdVal = (sum.netUSD !== undefined) ? Number(sum.netUSD).toFixed(2) : "0.00";
+        sumEl.innerHTML = `
+          <div><b>${sum.monthLabel}:</b> ${sum.total} TRADES | <span style="color:#10b981">${sum.wins}W (${sum.winRate}%)</span> | <span style="color:#ef4444">${sum.losses}L</span> | <span style="color:${pCol}">${sum.netPips >= 0 ? "+" : ""}${sum.netPips} PIPS</span></div>
+          <div style="margin-top:4px;padding-top:4px;border-top:1px dashed #374151;color:#38bdf8;">
+            AI WALLET: <b style="color:#fbbf24;">$${balVal}</b> | NET P/L: <b style="color:${pCol};">${Number(usdVal) >= 0 ? "+$" + usdVal : "-$" + Math.abs(usdVal)}</b>
+          </div>`;
 
         const trRes = await fetch(AUDIT_DB + "/audit_months/" + sum.monthKey + "/trades.json?t=" + Date.now());
         const trades = await trRes.json() || {};
@@ -1039,21 +1045,26 @@
           const t = trades[k];
           const cls = t.status === "WIN" ? "t-card t-win" : (t.status === "LOSS" ? "t-card t-loss" : "t-card");
           const badgeCol = t.status === "WIN" ? "#10b981" : (t.status === "LOSS" ? "#ef4444" : "#fbbf24");
-          const pipsTxt = t.status === "OPEN" ? "ACTIVE" : `${t.pips >= 0 ? "+" : ""}${t.pips} PIPS`;
+          const lotTxt = t.lot ? ` | LOT: ${Number(t.lot).toFixed(2)}` : "";
+          const usdTxt = (t.status !== "OPEN" && t.status !== "SECURED" && t.usd !== undefined)
+                         ? ` (${Number(t.usd) >= 0 ? "+$" + Number(t.usd).toFixed(2) : "-$" + Math.abs(Number(t.usd)).toFixed(2)})` : "";
+          const pipsTxt = (t.status === "OPEN" || t.status === "SECURED") ? t.status : `${t.pips >= 0 ? "+" : ""}${t.pips} PIPS${usdTxt}`;
           listEl.innerHTML += `
             <div class="${cls}">
               <div style="display:flex;justify-content:space-between;font-weight:bold;">
-                <span style="color:#fff;">#${t.num} | ${t.dir} [${t.tf}] (SCORE: ${t.score}%)</span>
-                <span style="color:${badgeCol};">${t.status} (${pipsTxt})</span>
+                <span style="color:#fff;">#${t.num} | ${t.dir} [${t.tf}]${lotTxt}</span>
+                <span style="color:${badgeCol};">${pipsTxt}</span>
               </div>
               <div style="color:#d1d5db;margin-top:3px;">
-                ENTRY: <b>${t.entry}</b> | TP1: <b>${t.tp1}</b> | SL: <b>${t.sl}</b> ${t.status !== "OPEN" ? `| EXIT: <b>${t.exit}</b>` : ""}
+                ENTRY: <b>${t.entry}</b> | TP1: <b>${t.tp1}</b> | SL: <b>${t.sl}</b> ${(t.status === "WIN" || t.status === "LOSS") ? `| EXIT: <b>${t.exit}</b>` : ""}
               </div>
               <div style="color:#9ca3af;font-size:10px;margin-top:2px;">
                 OPEN: ${t.openDxb} DXB (${t.openSrv} SRV) ${t.closeDxb ? `→ CLOSE: ${t.closeDxb} DXB (${t.closeSrv} SRV)` : ""}
               </div>
             </div>`;
         });
+
+        
       } catch (e) {
         sumEl.innerText = "ERROR LOADING AUDIT LOG";
       }
